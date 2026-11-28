@@ -1,0 +1,57 @@
+{
+  "live_error": "RuntimeError: no_api_key",
+  "profile_kind": "category_only",
+  "warnings": [
+    "category_only 프로파일: params는 0~10 상대값이며 params_real 변환을 수행하지 않습니다. FX150에서 비슷한 이펙트를 고른 뒤 기기 화면 범위에 맞춰 환산하세요.",
+    "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+  ],
+  "modules": [
+    {
+      "module": "Overdrive",
+      "effect_name": "Distortion",
+      "params": {
+        "Drive": 7.0,
+        "Tone": 6.0,
+        "Level": 7.0
+      },
+      "params_real": null
+    },
+    {
+      "module": "Amp",
+      "effect_name": "Amp Simulation",
+      "params": {
+        "Gain": 8.0,
+        "Bass": 4.0,
+        "Mid": 7.0,
+        "Treble": 6.0,
+        "Master": 6.0
+      },
+      "params_real": null
+    },
+    {
+      "module": "Delay",
+      "effect_name": "Delay",
+      "params": {
+        "Time": 4.0,
+        "Feedback": 3.0,
+        "Mix": 3.0
+      },
+      "params_real": null
+    },
+    {
+      "module": "Reverb",
+      "effect_name": "Reverb",
+      "params": {
+        "Decay": 4.0,
+        "Mix": 3.0
+      },
+      "params_real": null
+    },
+    {
+      "module": "FX_Loop",
+      "effect_name": null,
+      "params": {},
+      "params_real": null
+    }
+  ]
+}

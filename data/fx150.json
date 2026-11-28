@@ -1,0 +1,33 @@
+{
+  "_status": "TODO",
+  "FX": {
+    "effects": {}
+  },
+  "Overdrive": {
+    "effects": {}
+  },
+  "Amp": {
+    "effects": {}
+  },
+  "Cab": {
+    "effects": {}
+  },
+  "FX_Loop": {
+    "effects": {}
+  },
+  "NR": {
+    "effects": {}
+  },
+  "EQ": {
+    "effects": {}
+  },
+  "Mod": {
+    "effects": {}
+  },
+  "Delay": {
+    "effects": {}
+  },
+  "Reverb": {
+    "effects": {}
+  }
+}

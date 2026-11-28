@@ -1,0 +1,34 @@
+﻿ToneLens smoke_test
+GEMINI_API_KEY set: True
+GEMINI_MODEL: gemini-2.5-flash
+profile_kind=category_only path=fx150.category.json
+.\.venv\Scripts\python.exe : 
+위치 C:\Users\user\AppData\Local\Temp\ps-script-a8c12887-a362-4352-8c3a-9e016a0d03b2.ps1:110 문자:1
++ .\.venv\Scripts\python.exe scripts\smoke_test.py --rounds 3 --save-js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  50%|####9     | 99/199 [00:00<00:00, 959.99it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 1550.42it/s]
+RUN 1: FAIL elapsed=19.20s err=QuotaExceededError: API ?? ?? - ??? ?? ?????
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  31%|###1      | 62/199 [00:00<00:00, 599.86it/s]
+Loading weights:  64%|######4   | 128/199 [00:00<00:00, 567.41it/s]
+Loading weights:  93%|#########2| 185/199 [00:00<00:00, 562.39it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 568.55it/s]
+RUN 2: FAIL elapsed=11.07s err=QuotaExceededError: API ?? ?? - ??? ?? ?????
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  34%|###3      | 67/199 [00:00<00:00, 642.15it/s]
+Loading weights:  79%|#######8  | 157/199 [00:00<00:00, 786.77it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 810.58it/s]
+RUN 3: FAIL elapsed=10.99s err=QuotaExceededError: API ?? ?? - ??? ?? ?????
+
+| run | schema_ok | retries | elapsed_s |
+|---|---|---|---|
+| 1 | False | None | 19.2 |
+| 2 | False | None | 11.07 |
+| 3 | False | None | 10.99 |

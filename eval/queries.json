@@ -1,0 +1,15 @@
+{
+  "_note": "초안 검색 평가 셋. 정답 청크 id는 팀원 검수 필요.",
+  "queries": [
+    {"id": "q1", "query": "딜레이로 솔로에 입체감", "relevant": ["K1"]},
+    {"id": "q2", "query": "리버브 공간감 잔향", "relevant": ["K2"]},
+    {"id": "q3", "query": "오버드라이브 따뜻한 왜곡 블루스", "relevant": ["K3"]},
+    {"id": "q4", "query": "디스토션 메탈 거친 왜곡", "relevant": ["K4"]},
+    {"id": "q5", "query": "퍼즈 빈티지 찢어지는", "relevant": ["K5"]},
+    {"id": "q6", "query": "코러스 풍성함 음정", "relevant": ["K6"]},
+    {"id": "q7", "query": "페이저 플랜저 울렁임", "relevant": ["K7"]},
+    {"id": "q8", "query": "컴프레서 펑키 커팅", "relevant": ["K8"]},
+    {"id": "q9", "query": "험버커 드라이브 고음 보정", "relevant": ["K11"]},
+    {"id": "q10", "query": "앰프 입력 Amp Cab OFF", "relevant": ["K13"]}
+  ]
+}

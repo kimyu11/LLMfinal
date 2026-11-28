@@ -1,0 +1,160 @@
+{
+  "cache_key": "c3f6ec90325222cce4c99eac837855542ae91474430c467111451fcafcf732c6",
+  "meta": {
+    "song": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "section": "verse",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "profile_hash": "b823c387c42ae6cd",
+    "model": "gemini-2.5-flash",
+    "retrieval_mode": "hybrid",
+    "saved_at": "2026-11-28T16:56:51.479074+00:00",
+    "generated_by": "offline_recipe",
+    "generated_at": "2026-11-28T16:56:51.479074+00:00",
+    "profile_kind": "dev"
+  },
+  "result": {
+    "song": "Smells Like Teen Spirit",
+    "section": "verse",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "tone_summary": "Smells Like Teen Spirit verse (offline prewarm from DB recipe)",
+    "source": "db",
+    "confidence": 0.85,
+    "modules": [
+      {
+        "module": "NR",
+        "enabled": true,
+        "effect_name": "DEV_NR_1",
+        "params": {
+          "threshold": 4.0,
+          "decay": 5.0
+        },
+        "params_real": {
+          "threshold": 40.0,
+          "decay": 50.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (verse)"
+      },
+      {
+        "module": "Overdrive",
+        "enabled": true,
+        "effect_name": "DEV_OD_1",
+        "params": {
+          "gain": 5.0,
+          "tone": 5.0,
+          "level": 6.0
+        },
+        "params_real": {
+          "gain": 50.0,
+          "tone": 50.0,
+          "level": 60.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (verse)"
+      },
+      {
+        "module": "Amp",
+        "enabled": false,
+        "effect_name": "DEV_AMP_1",
+        "params": {
+          "gain": 6.0,
+          "bass": 5.0,
+          "mid": 6.0,
+          "treble": 5.0,
+          "master": 5.0
+        },
+        "params_real": {
+          "gain": 60.0,
+          "bass": 50.0,
+          "mid": 60.0,
+          "treble": 50.0,
+          "master": 50.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (verse)"
+      },
+      {
+        "module": "Cab",
+        "enabled": false,
+        "effect_name": "DEV_CAB_1",
+        "params": {
+          "level": 7.0
+        },
+        "params_real": {
+          "level": 70.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (verse)"
+      },
+      {
+        "module": "Reverb",
+        "enabled": true,
+        "effect_name": "DEV_REVERB_1",
+        "params": {
+          "decay": 3.0,
+          "mix": 2.0
+        },
+        "params_real": {
+          "decay": 30.0,
+          "mix": 20.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (verse)"
+      },
+      {
+        "module": "FX_Loop",
+        "enabled": false,
+        "effect_name": null,
+        "params": {},
+        "params_real": null,
+        "substitution": "none",
+        "reason": "user-placed"
+      }
+    ],
+    "warnings": [
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+    ],
+    "overall_tip": "데모 캐시(오프라인 프리웜)"
+  },
+  "intent": {
+    "genre": "grunge",
+    "gain_level": "crunch",
+    "ambience": "room",
+    "modulation": "none",
+    "dynamics": "loose",
+    "reasoning": "버스 구간은 중간 게인 크런치, 약간의 룸 공간감으로 느슨한 다이나믹."
+  },
+  "trace": {
+    "intent": {
+      "genre": "grunge",
+      "gain_level": "crunch",
+      "ambience": "room",
+      "modulation": "none",
+      "dynamics": "loose",
+      "reasoning": "버스 구간은 중간 게인 크런치, 약간의 룸 공간감으로 느슨한 다이나믹."
+    },
+    "query": "Smells Like Teen Spirit verse offline-prewarm",
+    "retrieval_mode": "hybrid",
+    "hits": [],
+    "attempts": 1,
+    "validation_errors": [],
+    "fallback_modules": [],
+    "warnings": [
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+    ],
+    "timings": {
+      "intent_seconds": 0.0,
+      "retrieve_seconds": 0.0,
+      "map_seconds": 0.0,
+      "total_seconds": 0.0
+    }
+  },
+  "match_kind": "exact",
+  "recipe_hit": true,
+  "index_warnings": [],
+  "embed_load_seconds": 0.0,
+  "dense_ok": true
+}

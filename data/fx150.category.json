@@ -1,0 +1,140 @@
+{
+  "_status": "category_only",
+  "_note": "공개 사양 기반 카테고리. 실제 이펙트명·파라미터 범위는 미확인. 파라미터명은 일반 용어(Drive/Tone/Level 등)이며 실제 기기 표기와 다를 수 있다. 값은 0~10 상대 스케일만 사용한다.",
+  "FX": {
+    "module_mapping": "unconfirmed",
+    "effects": {
+      "Compressor": {
+        "Threshold": {"scale": "0-10 relative"},
+        "Ratio": {"scale": "0-10 relative"},
+        "Level": {"scale": "0-10 relative"}
+      },
+      "Wah": {
+        "Frequency": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      },
+      "Filter": {
+        "Frequency": {"scale": "0-10 relative"},
+        "Resonance": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      },
+      "Pitch Shifter": {
+        "Pitch": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      }
+    }
+  },
+  "Overdrive": {
+    "effects": {
+      "Boost": {
+        "Drive": {"scale": "0-10 relative"},
+        "Tone": {"scale": "0-10 relative"},
+        "Level": {"scale": "0-10 relative"}
+      },
+      "Overdrive": {
+        "Drive": {"scale": "0-10 relative"},
+        "Tone": {"scale": "0-10 relative"},
+        "Level": {"scale": "0-10 relative"}
+      },
+      "Distortion": {
+        "Drive": {"scale": "0-10 relative"},
+        "Tone": {"scale": "0-10 relative"},
+        "Level": {"scale": "0-10 relative"}
+      },
+      "Fuzz": {
+        "Drive": {"scale": "0-10 relative"},
+        "Tone": {"scale": "0-10 relative"},
+        "Level": {"scale": "0-10 relative"}
+      }
+    }
+  },
+  "Amp": {
+    "effects": {
+      "Amp Simulation": {
+        "Gain": {"scale": "0-10 relative"},
+        "Bass": {"scale": "0-10 relative"},
+        "Mid": {"scale": "0-10 relative"},
+        "Treble": {"scale": "0-10 relative"},
+        "Master": {"scale": "0-10 relative"}
+      }
+    }
+  },
+  "Cab": {
+    "effects": {
+      "Cabinet Simulation": {
+        "Level": {"scale": "0-10 relative"}
+      }
+    }
+  },
+  "FX_Loop": {
+    "effects": {}
+  },
+  "NR": {
+    "effects": {
+      "Noise Reduction": {
+        "Threshold": {"scale": "0-10 relative"},
+        "Decay": {"scale": "0-10 relative"}
+      }
+    }
+  },
+  "EQ": {
+    "effects": {
+      "EQ": {
+        "Bass": {"scale": "0-10 relative"},
+        "Mid": {"scale": "0-10 relative"},
+        "Treble": {"scale": "0-10 relative"}
+      }
+    }
+  },
+  "Mod": {
+    "effects": {
+      "Chorus": {
+        "Rate": {"scale": "0-10 relative"},
+        "Depth": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      },
+      "Flanger": {
+        "Rate": {"scale": "0-10 relative"},
+        "Depth": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      },
+      "Phaser": {
+        "Rate": {"scale": "0-10 relative"},
+        "Depth": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      },
+      "Tremolo": {
+        "Rate": {"scale": "0-10 relative"},
+        "Depth": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      },
+      "Vibe": {
+        "Rate": {"scale": "0-10 relative"},
+        "Depth": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      },
+      "Vibrato": {
+        "Rate": {"scale": "0-10 relative"},
+        "Depth": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      }
+    }
+  },
+  "Delay": {
+    "effects": {
+      "Delay": {
+        "Time": {"scale": "0-10 relative"},
+        "Feedback": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      }
+    }
+  },
+  "Reverb": {
+    "effects": {
+      "Reverb": {
+        "Decay": {"scale": "0-10 relative"},
+        "Mix": {"scale": "0-10 relative"}
+      }
+    }
+  }
+}

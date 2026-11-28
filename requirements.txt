@@ -1,0 +1,12 @@
+streamlit
+google-genai
+langchain
+langchain-core
+sentence-transformers
+faiss-cpu
+rank_bm25
+pydantic
+pytest
+python-dotenv
+# optional: LLM_BACKEND=local (ToneIntent only)
+# llama-cpp-python

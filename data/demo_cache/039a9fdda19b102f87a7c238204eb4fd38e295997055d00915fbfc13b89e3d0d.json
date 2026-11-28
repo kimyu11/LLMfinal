@@ -1,0 +1,229 @@
+{
+  "cache_key": "039a9fdda19b102f87a7c238204eb4fd38e295997055d00915fbfc13b89e3d0d",
+  "meta": {
+    "song": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "section": "intro",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "profile_hash": "b823c387c42ae6cd",
+    "model": "gemini-2.5-flash",
+    "retrieval_mode": "hybrid",
+    "saved_at": "2026-11-28T16:55:46.166127+00:00",
+    "generated_by": "llm",
+    "generated_at": "2026-11-28T16:55:46.166127+00:00",
+    "profile_kind": "dev"
+  },
+  "result": {
+    "song": "Smells Like Teen Spirit",
+    "section": "intro",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "tone_summary": "너바나의 'Smells Like Teen Spirit' 인트로의 깨끗하고 명확한 아르페지오 톤을 재현합니다. 앰프는 낮은 게인으로 설정하여 클린 톤을 만들고, 자연스러운 'room' 공간감을 위해 짧은 리버브를 추가합니다. 아르페지오 연주의 명확성과 정돈된 다이내믹스를 위해 노이즈 리덕션을 사용합니다.",
+    "source": "db",
+    "confidence": 0.85,
+    "modules": [
+      {
+        "module": "NR",
+        "enabled": true,
+        "effect_name": "DEV_NR_1",
+        "params": {
+          "threshold": 4.0,
+          "decay": 5.0
+        },
+        "params_real": {
+          "threshold": 40.0,
+          "decay": 50.0
+        },
+        "substitution": "exact",
+        "reason": "깨끗하고 정돈된 다이내믹스를 위해 노이즈를 억제합니다. [ToneIntent]"
+      },
+      {
+        "module": "FX",
+        "enabled": false,
+        "effect_name": null,
+        "params": {},
+        "params_real": null,
+        "substitution": "none",
+        "reason": "프로파일에 등록된 FX 모듈 이펙트가 없습니다."
+      },
+      {
+        "module": "Overdrive",
+        "enabled": false,
+        "effect_name": "DEV_OD_1",
+        "params": {},
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "인트로의 'clean' 게인 레벨을 위해 오버드라이브는 비활성화됩니다. [ToneIntent]"
+      },
+      {
+        "module": "Amp",
+        "enabled": false,
+        "effect_name": "DEV_AMP_1",
+        "params": {
+          "gain": 2.0,
+          "bass": 5.0,
+          "mid": 6.0,
+          "treble": 5.0,
+          "presence": 5.0,
+          "master": 6.0
+        },
+        "params_real": {
+          "gain": 20.0,
+          "bass": 50.0,
+          "mid": 60.0,
+          "treble": 50.0,
+          "presence": 50.0,
+          "master": 60.0
+        },
+        "substitution": "exact",
+        "reason": "인트로의 깨끗하고 명확한 아르페지오 톤을 위해 앰프의 게인을 낮게 설정하고 톤을 조절합니다. [ToneIntent]"
+      },
+      {
+        "module": "Cab",
+        "enabled": false,
+        "effect_name": "DEV_CAB_1",
+        "params": {
+          "level": 7.0
+        },
+        "params_real": {
+          "level": 70.0
+        },
+        "substitution": "exact",
+        "reason": "앰프 사운드의 출력과 특성 유지를 위해 캐비닛을 활성화합니다."
+      },
+      {
+        "module": "EQ",
+        "enabled": false,
+        "effect_name": "DEV_EQ_1",
+        "params": {},
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "앰프에서 기본적인 톤 쉐이핑이 가능하며, 인텐트에 EQ 사용이 명시되지 않아 비활성화합니다."
+      },
+      {
+        "module": "Mod",
+        "enabled": false,
+        "effect_name": "DEV_CHORUS_1",
+        "params": {},
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "인트로 구간에서 'modulation: none'으로 특별한 모듈레이션 효과가 언급되지 않았으므로 비활성화합니다. [ToneIntent]"
+      },
+      {
+        "module": "Delay",
+        "enabled": false,
+        "effect_name": "DEV_DELAY_1",
+        "params": {},
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "인트로 톤에 딜레이는 필요하지 않습니다."
+      },
+      {
+        "module": "Reverb",
+        "enabled": true,
+        "effect_name": "DEV_REVERB_2",
+        "params": {
+          "decay": 3.0,
+          "mix": 2.0
+        },
+        "params_real": {
+          "decay": 30.0,
+          "mix": 20.0
+        },
+        "substitution": "exact",
+        "reason": "인트로의 자연스러운 울림과 'room' 공간감을 표현하기 위해 리버브를 사용합니다. [ToneIntent]"
+      },
+      {
+        "module": "FX_Loop",
+        "enabled": true,
+        "effect_name": null,
+        "params": {},
+        "params_real": null,
+        "substitution": "none",
+        "reason": "외부 이펙터 연결을 위한 FX_Loop는 활성화 상태를 유지합니다. (사용자 위치 지정)"
+      }
+    ],
+    "warnings": [
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+    ],
+    "overall_tip": ""
+  },
+  "intent": {
+    "genre": "Grunge",
+    "gain_level": "clean",
+    "ambience": "room",
+    "modulation": "none",
+    "dynamics": "tight",
+    "reasoning": "너바나의 'Smells Like Teen Spirit' 인트로는 깨끗한(clean) 아르페지오 리프가 주를 이룹니다. 이 리프는 곡의 특징적인 분위기를 설정하며, 이후의 강렬한 코러스와 대비를 이룹니다. 따라서 게인 레벨은 'clean'으로 설정하는 것이 적절합니다. 공간감은 너무 건조하지도, 너무 넓지도 않은 'room'이 인트로의 자연스러운 울림과 곡의 라이브한 느낌을 잘 반영합니다. 인트로 구간에서는 특별한 모듈레이션 효과가 두드러지지 않으므로 'none'으로 설정합니다. 아르페지오 연주는 명확하고 정돈된 느낌을 주며, 이후의 다이내믹한 전환을 위한 단단한 기반을 형성하므로 다이내믹스는 'tight'이 적합합니다. 험버커 픽업은 클린 톤에서도 충분한 볼륨과 풍성함을 제공하여 인트로 리프의 존재감을 더합니다."
+  },
+  "trace": {
+    "intent": {
+      "genre": "Grunge",
+      "gain_level": "clean",
+      "ambience": "room",
+      "modulation": "none",
+      "dynamics": "tight",
+      "reasoning": "너바나의 'Smells Like Teen Spirit' 인트로는 깨끗한(clean) 아르페지오 리프가 주를 이룹니다. 이 리프는 곡의 특징적인 분위기를 설정하며, 이후의 강렬한 코러스와 대비를 이룹니다. 따라서 게인 레벨은 'clean'으로 설정하는 것이 적절합니다. 공간감은 너무 건조하지도, 너무 넓지도 않은 'room'이 인트로의 자연스러운 울림과 곡의 라이브한 느낌을 잘 반영합니다. 인트로 구간에서는 특별한 모듈레이션 효과가 두드러지지 않으므로 'none'으로 설정합니다. 아르페지오 연주는 명확하고 정돈된 느낌을 주며, 이후의 다이내믹한 전환을 위한 단단한 기반을 형성하므로 다이내믹스는 'tight'이 적합합니다. 험버커 픽업은 클린 톤에서도 충분한 볼륨과 풍성함을 제공하여 인트로 리프의 존재감을 더합니다."
+    },
+    "query": "Smells Like Teen Spirit intro humbucker Grunge clean room none tight 너바나의 'Smells Like Teen Spirit' 인트로는 깨끗한(clean) 아르페지오 리프가 주를 이룹니다. 이 리프는 곡의 특징적인 분위기를 설정하며, 이후의 강렬한 코러스와 대비를 이룹니다. 따라서 게인 레벨은 'clean'으로 설정하는 것이 적절합니다. 공간감은 너무 건조하지도, 너무 넓지도 않은 'room'이 인트로의 자연스러운 울림과 곡의 라이브한 느낌을 잘 반영합니다. 인트로 구간에서는 특별한 모듈레이션 효과가 두드러지지 않으므로 'none'으로 설정합니다. 아르페지오 연주는 명확하고 정돈된 느낌을 주며, 이후의 다이내믹한 전환을 위한 단단한 기반을 형성하므로 다이내믹스는 'tight'이 적합합니다. 험버커 픽업은 클린 톤에서도 충분한 볼륨과 풍성함을 제공하여 인트로 리프의 존재감을 더합니다.",
+    "retrieval_mode": "hybrid",
+    "hits": [
+      {
+        "id": "S1_verse",
+        "text": "Smells Like Teen Spirit / Nirvana / verse\ngenre=grunge, gain=crunch, ambience=room, modulation=none, dynamics=loose\nreasoning: 버스 구간은 중간 게인 크런치, 약간의 룸 공간감으로 느슨한 다이나믹.\nideal_chain: NR({'threshold': 4.0, 'decay': 5.0}), Overdrive({'gain': 5.0, 'tone': 5.0, 'level': 6.0}), Amp({'gain': 6.0, 'bass': 5.0, 'mid': 6.0, 'treble': 5.0, 'master': 5.0}), Cab({'level': 7.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 81.28758308276,
+        "dense_score": -0.6073822975158691,
+        "rrf_score": 0.03252247488101534,
+        "rerank_score": null
+      },
+      {
+        "id": "S1_chorus",
+        "text": "Smells Like Teen Spirit / Nirvana / chorus\ngenre=grunge, gain=high_gain, ambience=room, modulation=none, dynamics=loose\nreasoning: 코러스는 파워코드 하이게인, 버스보다 드라이브 상승.\nideal_chain: NR({'threshold': 5.0, 'decay': 5.0}), Overdrive({'gain': 7.0, 'tone': 5.0, 'level': 7.0}), Amp({'gain': 8.0, 'bass': 5.0, 'mid': 6.0, 'treble': 6.0, 'master': 6.0}), Cab({'level': 7.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 77.53079265067564,
+        "dense_score": -0.5629791021347046,
+        "rrf_score": 0.03252247488101534,
+        "rerank_score": null
+      },
+      {
+        "id": "S1_solo",
+        "text": "Smells Like Teen Spirit / Nirvana / solo\ngenre=grunge, gain=high_gain, ambience=hall, modulation=none, dynamics=loose\nreasoning: 솔로는 서스테인 있는 하이게인 + 짧은 딜레이/리버브.\nideal_chain: Overdrive({'gain': 7.0, 'tone': 6.0, 'level': 7.0}), Amp({'gain': 8.0, 'bass': 4.0, 'mid': 7.0, 'treble': 6.0, 'master': 6.0}), Delay({'time': 4.0, 'feedback': 3.0, 'mix': 3.0}), Reverb({'decay': 4.0, 'mix': 3.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 72.37059668856436,
+        "dense_score": -0.6249591112136841,
+        "rrf_score": 0.031746031746031744,
+        "rerank_score": null
+      },
+      {
+        "id": "S3_chorus",
+        "text": "Sultans of Swing / Dire Straits / chorus\ngenre=blues_rock, gain=crunch, ambience=room, modulation=none, dynamics=tight\nreasoning: 코러스 리프는 버스보다 약간 더 드라이브.\nideal_chain: Overdrive({'gain': 4.0, 'tone': 5.0, 'level': 6.0}), Amp({'gain': 4.0, 'bass': 5.0, 'mid': 6.0, 'treble': 6.0, 'master': 5.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 59.05322856770992,
+        "dense_score": -1.3655130863189697,
+        "rrf_score": 0.030309988518943745,
+        "rerank_score": null
+      }
+    ],
+    "attempts": 2,
+    "validation_errors": [
+      "구조화 출력/파싱 실패: Gemini 호출 실패: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-2.5-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 35.678761052s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '35s'}]}}"
+    ],
+    "fallback_modules": [],
+    "warnings": [
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+    ],
+    "timings": {
+      "intent_seconds": 8.040430999943055,
+      "retrieve_seconds": 0.07057260000146925,
+      "map_seconds": 22.359021299984306,
+      "total_seconds": 30.518266499973834
+    }
+  },
+  "match_kind": "exact",
+  "recipe_hit": true,
+  "index_warnings": [],
+  "embed_load_seconds": 16.907037900062278,
+  "dense_ok": true
+}

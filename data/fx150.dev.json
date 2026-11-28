@@ -1,0 +1,108 @@
+{
+  "_status": "DEV_DUMMY",
+  "_note": "개발용 더미 프로파일. 모든 이펙트는 DEV_ 접두사. 실제 FX150 값이 아님.",
+  "FX": {
+    "effects": {}
+  },
+  "Overdrive": {
+    "effects": {
+      "DEV_OD_1": {
+        "gain": {"min": 0, "max": 100, "unit": "%"},
+        "tone": {"min": 0, "max": 100, "unit": "%"},
+        "level": {"min": 0, "max": 100, "unit": "%"}
+      },
+      "DEV_OD_2": {
+        "drive": {"min": 0, "max": 100, "unit": "%"},
+        "tone": {"min": 0, "max": 100, "unit": "%"},
+        "level": {"min": 0, "max": 100, "unit": "%"}
+      }
+    }
+  },
+  "Amp": {
+    "effects": {
+      "DEV_AMP_1": {
+        "gain": {"min": 0, "max": 100, "unit": "%"},
+        "bass": {"min": 0, "max": 100, "unit": "%"},
+        "mid": {"min": 0, "max": 100, "unit": "%"},
+        "treble": {"min": 0, "max": 100, "unit": "%"},
+        "presence": {"min": 0, "max": 100, "unit": "%"},
+        "master": {"min": 0, "max": 100, "unit": "%"}
+      },
+      "DEV_AMP_2": {
+        "gain": {"min": 0, "max": 100, "unit": "%"},
+        "bass": {"min": 0, "max": 100, "unit": "%"},
+        "mid": {"min": 0, "max": 100, "unit": "%"},
+        "treble": {"min": 0, "max": 100, "unit": "%"},
+        "master": {"min": 0, "max": 100, "unit": "%"}
+      }
+    }
+  },
+  "Cab": {
+    "effects": {
+      "DEV_CAB_1": {
+        "level": {"min": 0, "max": 100, "unit": "%"}
+      }
+    }
+  },
+  "FX_Loop": {
+    "effects": {}
+  },
+  "NR": {
+    "effects": {
+      "DEV_NR_1": {
+        "threshold": {"min": 0, "max": 100, "unit": "%"},
+        "decay": {"min": 0, "max": 100, "unit": "%"}
+      }
+    }
+  },
+  "EQ": {
+    "effects": {
+      "DEV_EQ_1": {
+        "bass": {"min": 0, "max": 100, "unit": "%"},
+        "mid": {"min": 0, "max": 100, "unit": "%"},
+        "treble": {"min": 0, "max": 100, "unit": "%"}
+      }
+    }
+  },
+  "Mod": {
+    "effects": {
+      "DEV_CHORUS_1": {
+        "rate": {"min": 0, "max": 100, "unit": "%"},
+        "depth": {"min": 0, "max": 100, "unit": "%"},
+        "mix": {"min": 0, "max": 100, "unit": "%"}
+      },
+      "DEV_PHASER_1": {
+        "rate": {"min": 0, "max": 100, "unit": "%"},
+        "depth": {"min": 0, "max": 100, "unit": "%"},
+        "mix": {"min": 0, "max": 100, "unit": "%"}
+      }
+    }
+  },
+  "Delay": {
+    "effects": {
+      "DEV_DELAY_1": {
+        "time": {"min": 0, "max": 100, "unit": "%"},
+        "feedback": {"min": 0, "max": 100, "unit": "%"},
+        "mix": {"min": 0, "max": 100, "unit": "%"}
+      },
+      "DEV_DELAY_2": {
+        "time": {"min": 0, "max": 100, "unit": "%"},
+        "feedback": {"min": 0, "max": 100, "unit": "%"},
+        "mix": {"min": 0, "max": 100, "unit": "%"}
+      }
+    }
+  },
+  "Reverb": {
+    "effects": {
+      "DEV_REVERB_1": {
+        "decay": {"min": 0, "max": 100, "unit": "%"},
+        "mix": {"min": 0, "max": 100, "unit": "%"},
+        "predelay": {"min": 0, "max": 100, "unit": "%"}
+      },
+      "DEV_REVERB_2": {
+        "decay": {"min": 0, "max": 100, "unit": "%"},
+        "mix": {"min": 0, "max": 100, "unit": "%"}
+      }
+    }
+  }
+}

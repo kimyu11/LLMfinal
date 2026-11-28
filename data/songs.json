@@ -1,0 +1,170 @@
+{
+  "_note": "정확한 원곡 톤이 아니라 임시 예시 레시피입니다. verified=false. 기타 치는 팀원이 나중에 검수·수정합니다.",
+  "songs": [
+    {
+      "song": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "verified": false,
+      "sections": {
+        "verse": {
+          "tone_intent": {
+            "genre": "grunge",
+            "gain_level": "crunch",
+            "ambience": "room",
+            "modulation": "none",
+            "dynamics": "loose",
+            "reasoning": "버스 구간은 중간 게인 크런치, 약간의 룸 공간감으로 느슨한 다이나믹."
+          },
+          "ideal_chain": [
+            {"type": "NR", "params": {"threshold": 4, "decay": 5}},
+            {"type": "Overdrive", "params": {"gain": 5, "tone": 5, "level": 6}},
+            {"type": "Amp", "params": {"gain": 6, "bass": 5, "mid": 6, "treble": 5, "master": 5}},
+            {"type": "Cab", "params": {"level": 7}},
+            {"type": "Reverb", "params": {"decay": 3, "mix": 2}}
+          ]
+        },
+        "chorus": {
+          "tone_intent": {
+            "genre": "grunge",
+            "gain_level": "high_gain",
+            "ambience": "room",
+            "modulation": "none",
+            "dynamics": "loose",
+            "reasoning": "코러스는 파워코드 하이게인, 버스보다 드라이브 상승."
+          },
+          "ideal_chain": [
+            {"type": "NR", "params": {"threshold": 5, "decay": 5}},
+            {"type": "Overdrive", "params": {"gain": 7, "tone": 5, "level": 7}},
+            {"type": "Amp", "params": {"gain": 8, "bass": 5, "mid": 6, "treble": 6, "master": 6}},
+            {"type": "Cab", "params": {"level": 7}},
+            {"type": "Reverb", "params": {"decay": 3, "mix": 2}}
+          ]
+        },
+        "solo": {
+          "tone_intent": {
+            "genre": "grunge",
+            "gain_level": "high_gain",
+            "ambience": "hall",
+            "modulation": "none",
+            "dynamics": "loose",
+            "reasoning": "솔로는 서스테인 있는 하이게인 + 짧은 딜레이/리버브."
+          },
+          "ideal_chain": [
+            {"type": "Overdrive", "params": {"gain": 7, "tone": 6, "level": 7}},
+            {"type": "Amp", "params": {"gain": 8, "bass": 4, "mid": 7, "treble": 6, "master": 6}},
+            {"type": "Delay", "params": {"time": 4, "feedback": 3, "mix": 3}},
+            {"type": "Reverb", "params": {"decay": 4, "mix": 3}}
+          ]
+        }
+      }
+    },
+    {
+      "song": "Nothing Else Matters",
+      "artist": "Metallica",
+      "verified": false,
+      "sections": {
+        "intro": {
+          "tone_intent": {
+            "genre": "metal_ballad",
+            "gain_level": "clean",
+            "ambience": "hall",
+            "modulation": "light",
+            "dynamics": "loose",
+            "reasoning": "클린 아르페지오에 가벼운 코러스와 홀 리버브."
+          },
+          "ideal_chain": [
+            {"type": "Amp", "params": {"gain": 2, "bass": 5, "mid": 5, "treble": 6, "master": 5}},
+            {"type": "Cab", "params": {"level": 6}},
+            {"type": "Mod", "params": {"rate": 3, "depth": 4, "mix": 4}},
+            {"type": "Reverb", "params": {"decay": 6, "mix": 4, "predelay": 3}}
+          ]
+        },
+        "verse": {
+          "tone_intent": {
+            "genre": "metal_ballad",
+            "gain_level": "clean",
+            "ambience": "hall",
+            "modulation": "light",
+            "dynamics": "loose",
+            "reasoning": "인트로와 유사, 보컬 공간 확보를 위해 믹스 약간 낮춤."
+          },
+          "ideal_chain": [
+            {"type": "Amp", "params": {"gain": 2, "bass": 5, "mid": 5, "treble": 5, "master": 5}},
+            {"type": "Mod", "params": {"rate": 3, "depth": 3, "mix": 3}},
+            {"type": "Reverb", "params": {"decay": 5, "mix": 3}}
+          ]
+        },
+        "solo": {
+          "tone_intent": {
+            "genre": "metal_ballad",
+            "gain_level": "high_gain",
+            "ambience": "hall",
+            "modulation": "none",
+            "dynamics": "tight",
+            "reasoning": "솔로는 하이게인 + 딜레이로 멜로디 서스테인."
+          },
+          "ideal_chain": [
+            {"type": "Overdrive", "params": {"gain": 6, "tone": 6, "level": 7}},
+            {"type": "Amp", "params": {"gain": 7, "bass": 4, "mid": 7, "treble": 6, "master": 6}},
+            {"type": "Delay", "params": {"time": 5, "feedback": 4, "mix": 4}},
+            {"type": "Reverb", "params": {"decay": 5, "mix": 3}}
+          ]
+        }
+      }
+    },
+    {
+      "song": "Sultans of Swing",
+      "artist": "Dire Straits",
+      "verified": false,
+      "sections": {
+        "verse": {
+          "tone_intent": {
+            "genre": "blues_rock",
+            "gain_level": "clean",
+            "ambience": "room",
+            "modulation": "none",
+            "dynamics": "tight",
+            "reasoning": "핑거피킹 클린 톤, 타이트한 다이나믹과 약간의 룸."
+          },
+          "ideal_chain": [
+            {"type": "Amp", "params": {"gain": 3, "bass": 4, "mid": 6, "treble": 7, "presence": 5, "master": 5}},
+            {"type": "Cab", "params": {"level": 6}},
+            {"type": "EQ", "params": {"bass": 4, "mid": 6, "treble": 7}},
+            {"type": "Reverb", "params": {"decay": 3, "mix": 2}}
+          ]
+        },
+        "solo": {
+          "tone_intent": {
+            "genre": "blues_rock",
+            "gain_level": "crunch",
+            "ambience": "room",
+            "modulation": "none",
+            "dynamics": "tight",
+            "reasoning": "솔로는 살짝 크런치, 딜레이로 노트 분리감."
+          },
+          "ideal_chain": [
+            {"type": "Overdrive", "params": {"gain": 4, "tone": 6, "level": 6}},
+            {"type": "Amp", "params": {"gain": 4, "bass": 4, "mid": 6, "treble": 7, "master": 5}},
+            {"type": "Delay", "params": {"time": 3, "feedback": 2, "mix": 3}},
+            {"type": "Reverb", "params": {"decay": 3, "mix": 2}}
+          ]
+        },
+        "chorus": {
+          "tone_intent": {
+            "genre": "blues_rock",
+            "gain_level": "crunch",
+            "ambience": "room",
+            "modulation": "none",
+            "dynamics": "tight",
+            "reasoning": "코러스 리프는 버스보다 약간 더 드라이브."
+          },
+          "ideal_chain": [
+            {"type": "Overdrive", "params": {"gain": 4, "tone": 5, "level": 6}},
+            {"type": "Amp", "params": {"gain": 4, "bass": 5, "mid": 6, "treble": 6, "master": 5}},
+            {"type": "Reverb", "params": {"decay": 3, "mix": 2}}
+          ]
+        }
+      }
+    }
+  ]
+}

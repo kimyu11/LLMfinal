@@ -1,0 +1,57 @@
+{
+  "_note": "모듈별 프로파일 수집·검증 상태. draft는 fx150.draft.json과 연결된다.",
+  "updated_at": "2026-11-28T17:33:24.546960+00:00",
+  "modules": {
+    "FX": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    },
+    "Overdrive": {
+      "status": "drafted",
+      "effect_count": 1,
+      "source": "fx150.draft.json"
+    },
+    "Amp": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    },
+    "Cab": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    },
+    "FX_Loop": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    },
+    "NR": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    },
+    "EQ": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    },
+    "Mod": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    },
+    "Delay": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    },
+    "Reverb": {
+      "status": "empty",
+      "effect_count": 0,
+      "source": null
+    }
+  },
+  "_status": "unverified"
+}

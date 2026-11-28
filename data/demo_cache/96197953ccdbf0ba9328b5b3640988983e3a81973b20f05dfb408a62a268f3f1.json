@@ -1,0 +1,149 @@
+{
+  "cache_key": "96197953ccdbf0ba9328b5b3640988983e3a81973b20f05dfb408a62a268f3f1",
+  "meta": {
+    "song": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "section": "solo",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "profile_hash": "b823c387c42ae6cd",
+    "model": "gemini-2.5-flash",
+    "retrieval_mode": "hybrid",
+    "saved_at": "2026-11-28T16:56:51.481888+00:00",
+    "generated_by": "offline_recipe",
+    "generated_at": "2026-11-28T16:56:51.481888+00:00",
+    "profile_kind": "dev"
+  },
+  "result": {
+    "song": "Smells Like Teen Spirit",
+    "section": "solo",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "tone_summary": "Smells Like Teen Spirit solo (offline prewarm from DB recipe)",
+    "source": "db",
+    "confidence": 0.85,
+    "modules": [
+      {
+        "module": "Overdrive",
+        "enabled": true,
+        "effect_name": "DEV_OD_1",
+        "params": {
+          "gain": 7.0,
+          "tone": 6.0,
+          "level": 7.0
+        },
+        "params_real": {
+          "gain": 70.0,
+          "tone": 60.0,
+          "level": 70.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (solo)"
+      },
+      {
+        "module": "Amp",
+        "enabled": false,
+        "effect_name": "DEV_AMP_1",
+        "params": {
+          "gain": 8.0,
+          "bass": 4.0,
+          "mid": 7.0,
+          "treble": 6.0,
+          "master": 6.0
+        },
+        "params_real": {
+          "gain": 80.0,
+          "bass": 40.0,
+          "mid": 70.0,
+          "treble": 60.0,
+          "master": 60.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (solo)"
+      },
+      {
+        "module": "Delay",
+        "enabled": true,
+        "effect_name": "DEV_DELAY_1",
+        "params": {
+          "time": 4.0,
+          "feedback": 3.0,
+          "mix": 3.0
+        },
+        "params_real": {
+          "time": 40.0,
+          "feedback": 30.0,
+          "mix": 30.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (solo)"
+      },
+      {
+        "module": "Reverb",
+        "enabled": true,
+        "effect_name": "DEV_REVERB_1",
+        "params": {
+          "decay": 4.0,
+          "mix": 3.0
+        },
+        "params_real": {
+          "decay": 40.0,
+          "mix": 30.0
+        },
+        "substitution": "exact",
+        "reason": "prewarm offline from songs.json (solo)"
+      },
+      {
+        "module": "FX_Loop",
+        "enabled": false,
+        "effect_name": null,
+        "params": {},
+        "params_real": null,
+        "substitution": "none",
+        "reason": "user-placed"
+      }
+    ],
+    "warnings": [
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+    ],
+    "overall_tip": "데모 캐시(오프라인 프리웜)"
+  },
+  "intent": {
+    "genre": "grunge",
+    "gain_level": "high_gain",
+    "ambience": "hall",
+    "modulation": "none",
+    "dynamics": "loose",
+    "reasoning": "솔로는 서스테인 있는 하이게인 + 짧은 딜레이/리버브."
+  },
+  "trace": {
+    "intent": {
+      "genre": "grunge",
+      "gain_level": "high_gain",
+      "ambience": "hall",
+      "modulation": "none",
+      "dynamics": "loose",
+      "reasoning": "솔로는 서스테인 있는 하이게인 + 짧은 딜레이/리버브."
+    },
+    "query": "Smells Like Teen Spirit solo offline-prewarm",
+    "retrieval_mode": "hybrid",
+    "hits": [],
+    "attempts": 1,
+    "validation_errors": [],
+    "fallback_modules": [],
+    "warnings": [
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+    ],
+    "timings": {
+      "intent_seconds": 0.0,
+      "retrieve_seconds": 0.0,
+      "map_seconds": 0.0,
+      "total_seconds": 0.0
+    }
+  },
+  "match_kind": "exact",
+  "recipe_hit": true,
+  "index_warnings": [],
+  "embed_load_seconds": 0.0,
+  "dense_ok": true
+}

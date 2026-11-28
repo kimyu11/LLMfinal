@@ -1,0 +1,21 @@
+---
+description: ToneLens 개발 절대 원칙과 스택 규칙
+alwaysApply: true
+---
+# ToneLens 개발 규칙
+
+## 절대 원칙
+- LLM은 판단, 코드는 검증. 모듈·이펙트명·값 범위·순서·연결 규칙은 코드가 강제한다.
+- data/fx150.json이 장비 지식의 단일 진실 공급원이다.
+  이 파일에 없는 이펙트명·파라미터명은 절대 만들어내지 않는다.
+  데이터가 비어 있으면 임의로 채우지 말고 TODO로 남기고 나에게 알려라.
+- 모든 LLM 출력은 schemas.py의 Pydantic v2 모델로 검증한다. 실패 시 최대 2회 재시도.
+- 프롬프트는 prompts/*.md에 두고 코드에 하드코딩하지 않는다.
+- API 키는 .env / st.secrets만 사용. 커밋 금지.
+- 요청받은 파일만 수정한다. 새 기능에는 pytest를 함께 작성한다.
+- 불확실한 가정은 코드에 숨기지 말고 README의 "가정" 섹션과 응답에 명시한다.
+
+## 스택
+Python 3.11, Streamlit 단일 앱, google-genai(gemini-2.5-flash),
+LangChain LCEL(체인 조합용), sentence-transformers(다국어 모델) + faiss-cpu + rank_bm25,
+Pydantic v2, pytest.
