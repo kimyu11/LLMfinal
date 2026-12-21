@@ -5,6 +5,7 @@ langchain-core
 sentence-transformers
 faiss-cpu
 rank_bm25
+numpy
 pydantic
 pytest
 python-dotenv

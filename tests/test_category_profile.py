@@ -40,10 +40,11 @@ def _clear():
     clear_profile()
 
 
-def test_resolve_priority_category_over_dev():
+def test_resolve_priority_guide_params_over_category():
+    """fx150.json에 가이드 파라미터가 있으면 guide_params가 category보다 우선."""
     path, kind = resolve_profile_path()
-    assert kind == "category_only"
-    assert path.name == "fx150.category.json"
+    assert kind == "guide_params"
+    assert path.name == "fx150.json"
 
 
 def test_resolve_verified_wins(tmp_path, monkeypatch):
@@ -143,8 +144,23 @@ def test_cache_key_separates_category_and_dev():
     assert k_dev != k_cat
 
 
-def test_load_resolved_default_is_category():
+def test_load_resolved_default_is_guide_params():
     profile, kind, path = load_resolved_profile()
+    assert kind == "guide_params"
+    assert profile.get("_status") == "guide_params"
+    assert "SCREAMER 808" in profile["Overdrive"]["effects"]
+
+
+def test_resolve_category_when_fx150_empty(tmp_path, monkeypatch):
+    empty = tmp_path / "fx150.json"
+    empty.write_text(
+        json.dumps({"_status": "TODO", **{m: {"effects": {}} for m in fx150.MODULE_KEYS}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(fx150, "DEFAULT_PROFILE", empty)
+    monkeypatch.setattr(fx150, "CATEGORY_PROFILE", ROOT / "data" / "fx150.category.json")
+    monkeypatch.setattr(fx150, "DEV_PROFILE", ROOT / "data" / "fx150.dev.json")
+    monkeypatch.delenv("FX150_PROFILE", raising=False)
+    path, kind = resolve_profile_path()
     assert kind == "category_only"
-    assert profile.get("_status") == "category_only"
-    assert "Overdrive" in profile["Overdrive"]["effects"]
+    assert path.name == "fx150.category.json"

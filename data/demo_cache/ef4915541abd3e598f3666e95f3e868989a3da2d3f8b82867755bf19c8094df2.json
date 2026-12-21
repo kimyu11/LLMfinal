@@ -1,0 +1,189 @@
+{
+  "cache_key": "ef4915541abd3e598f3666e95f3e868989a3da2d3f8b82867755bf19c8094df2",
+  "meta": {
+    "song": "Sultans of Swing",
+    "artist": "Dire Straits",
+    "section": "solo",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "profile_hash": "1b03ab2a9708de0f",
+    "model": "gemini-2.5-flash",
+    "generated_by": "offline_recipe",
+    "generated_at": "2026-11-28T19:41:45.954291+00:00",
+    "profile_kind": "category_only",
+    "retrieval_mode": "hybrid",
+    "saved_at": "2026-11-28T19:41:45.954670+00:00",
+    "cache_schema": 1
+  },
+  "result": {
+    "song": "Sultans of Swing",
+    "section": "solo",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "tone_summary": "Sultans of Swing solo: 곡 DB 레시피 기반 톤 가이드 (genre=blues_rock, gain=crunch)",
+    "source": "db",
+    "confidence": 0.85,
+    "modules": [
+      {
+        "module": "Overdrive",
+        "enabled": true,
+        "effect_name": "Overdrive",
+        "params": {
+          "Drive": 4.0,
+          "Tone": 6.0,
+          "Level": 6.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "[K1] 곡 DB ideal_chain (LLM 0회)"
+      },
+      {
+        "module": "Amp",
+        "enabled": false,
+        "effect_name": "Amp Simulation",
+        "params": {
+          "Gain": 4.0,
+          "Bass": 4.0,
+          "Mid": 6.0,
+          "Treble": 7.0,
+          "Master": 5.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "[K2] 곡 DB ideal_chain (LLM 0회)"
+      },
+      {
+        "module": "Cab",
+        "enabled": false,
+        "effect_name": "Cabinet Simulation",
+        "params": {},
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "amp_input: 목록 포함·OFF (DB 경로)"
+      },
+      {
+        "module": "Delay",
+        "enabled": true,
+        "effect_name": "Delay",
+        "params": {
+          "Time": 3.0,
+          "Feedback": 2.0,
+          "Mix": 3.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "[K3] 곡 DB ideal_chain (LLM 0회)"
+      },
+      {
+        "module": "Reverb",
+        "enabled": true,
+        "effect_name": "Reverb",
+        "params": {
+          "Decay": 3.0,
+          "Mix": 2.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "[K4] 곡 DB ideal_chain (LLM 0회)"
+      },
+      {
+        "module": "FX_Loop",
+        "enabled": false,
+        "effect_name": null,
+        "params": {},
+        "params_real": null,
+        "substitution": "none",
+        "reason": "user-placed"
+      }
+    ],
+    "warnings": [
+      "category_only 프로파일: params는 0~10 상대값이며 params_real 변환을 수행하지 않습니다. FX150에서 비슷한 이펙트를 고른 뒤 기기 화면 범위에 맞춰 환산하세요.",
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요.",
+      "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독",
+      "밀집 검색 불가 — BM25로 폴백합니다."
+    ],
+    "overall_tip": "권장 체인: Overdrive → Amp → Delay → Reverb. 픽업=humbucker, 연결=amp_input. 앰프 입력이면 Amp/Cab은 OFF입니다. | 근거 [K1] songs.json: Sultans of Swing / Dire Straits / solo genre=blues_rock, gain=crunch, am · [K2] songs.json: Sultans of Swing / Dire Straits / chorus genre=blues_rock, gain=crunch,  · [K3] songs.json: Sultans of Swing / Dire Straits / verse genre=blues_rock, gain=clean, am",
+    "profile_kind": "category_only"
+  },
+  "intent": {
+    "genre": "blues_rock",
+    "gain_level": "crunch",
+    "ambience": "room",
+    "modulation": "none",
+    "dynamics": "tight",
+    "reasoning": "솔로는 살짝 크런치, 딜레이로 노트 분리감."
+  },
+  "trace": {
+    "intent": {
+      "genre": "blues_rock",
+      "gain_level": "crunch",
+      "ambience": "room",
+      "modulation": "none",
+      "dynamics": "tight",
+      "reasoning": "솔로는 살짝 크런치, 딜레이로 노트 분리감."
+    },
+    "query": "Sultans of Swing solo humbucker blues_rock crunch room none tight 솔로는 살짝 크런치, 딜레이로 노트 분리감.",
+    "retrieval_mode": "hybrid",
+    "hits": [
+      {
+        "id": "S3_solo",
+        "text": "Sultans of Swing / Dire Straits / solo\ngenre=blues_rock, gain=crunch, ambience=room, modulation=none, dynamics=tight\nreasoning: 솔로는 살짝 크런치, 딜레이로 노트 분리감.\nideal_chain: Overdrive({'gain': 4.0, 'tone': 6.0, 'level': 6.0}), Amp({'gain': 4.0, 'bass': 4.0, 'mid': 6.0, 'treble': 7.0, 'master': 5.0}), Delay({'time': 3.0, 'feedback': 2.0, 'mix': 3.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 77.49309549797695,
+        "dense_score": null,
+        "rrf_score": 77.49309549797695,
+        "rerank_score": null
+      },
+      {
+        "id": "S3_chorus",
+        "text": "Sultans of Swing / Dire Straits / chorus\ngenre=blues_rock, gain=crunch, ambience=room, modulation=none, dynamics=tight\nreasoning: 코러스 리프는 버스보다 약간 더 드라이브.\nideal_chain: Overdrive({'gain': 4.0, 'tone': 5.0, 'level': 6.0}), Amp({'gain': 4.0, 'bass': 5.0, 'mid': 6.0, 'treble': 6.0, 'master': 5.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 48.096558262956584,
+        "dense_score": null,
+        "rrf_score": 48.096558262956584,
+        "rerank_score": null
+      },
+      {
+        "id": "S3_verse",
+        "text": "Sultans of Swing / Dire Straits / verse\ngenre=blues_rock, gain=clean, ambience=room, modulation=none, dynamics=tight\nreasoning: 핑거피킹 클린 톤, 타이트한 다이나믹과 약간의 룸.\nideal_chain: Amp({'gain': 3.0, 'bass': 4.0, 'mid': 6.0, 'treble': 7.0, 'presence': 5.0, 'master': 5.0}), Cab({'level': 6.0}), EQ({'bass': 4.0, 'mid': 6.0, 'treble': 7.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 41.5056496381014,
+        "dense_score": null,
+        "rrf_score": 41.5056496381014,
+        "rerank_score": null
+      },
+      {
+        "id": "S1_verse",
+        "text": "Smells Like Teen Spirit / Nirvana / verse\ngenre=grunge, gain=crunch, ambience=room, modulation=none, dynamics=loose\nreasoning: 버스 구간은 중간 게인 크런치, 약간의 룸 공간감으로 느슨한 다이나믹.\nideal_chain: NR({'threshold': 4.0, 'decay': 5.0}), Overdrive({'gain': 5.0, 'tone': 5.0, 'level': 6.0}), Amp({'gain': 6.0, 'bass': 5.0, 'mid': 6.0, 'treble': 5.0, 'master': 5.0}), Cab({'level': 7.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 26.275147479973974,
+        "dense_score": null,
+        "rrf_score": 26.275147479973974,
+        "rerank_score": null
+      }
+    ],
+    "attempts": 0,
+    "llm_calls": 0,
+    "validation_errors": [],
+    "fallback_modules": [],
+    "warnings": [
+      "category_only 프로파일: params는 0~10 상대값이며 params_real 변환을 수행하지 않습니다. FX150에서 비슷한 이펙트를 고른 뒤 기기 화면 범위에 맞춰 환산하세요.",
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요.",
+      "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독",
+      "밀집 검색 불가 — BM25로 폴백합니다."
+    ],
+    "timings": {
+      "intent_seconds": 2.0200037397444248e-05,
+      "retrieve_seconds": 0.0011502000270411372,
+      "map_seconds": 0.0003458999563008547,
+      "total_seconds": 0.045223900000564754
+    }
+  },
+  "match_kind": "exact",
+  "recipe_hit": true,
+  "index_warnings": [
+    "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독"
+  ],
+  "embed_load_seconds": 0.0,
+  "dense_ok": false
+}

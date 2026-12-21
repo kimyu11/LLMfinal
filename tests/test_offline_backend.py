@@ -108,8 +108,10 @@ def test_explain_fills_summary(dev_profile):
         overall_tip="",
     )
     explained = explain_tone(intent, result)
-    assert "grunge" in explained.tone_summary
+    assert "그런지" in explained.tone_summary or "grunge" in explained.tone_summary
     assert explained.overall_tip
+    assert "amp_input" not in explained.overall_tip
+    assert "[K" not in explained.overall_tip
 
 
 def test_none_keyword_pipeline(dev_profile, monkeypatch):
@@ -264,3 +266,45 @@ def test_docs_overview_and_checklists_exist():
         "docs/SECURITY.md",
     ):
         assert (root / name).is_file()
+
+
+def test_attach_evidence_tags_reasons(dev_profile):
+    from pipeline.evidence import attach_evidence
+    from schemas import (
+        Connection,
+        ModuleConfig,
+        Pickup,
+        RetrievalHit,
+        Section,
+        Source,
+        Substitution,
+    )
+
+    result = ToneResult(
+        song="X",
+        section=Section.verse,
+        pickup=Pickup.humbucker,
+        connection=Connection.direct,
+        tone_summary="s",
+        source=Source.db,
+        confidence=0.8,
+        modules=[
+            ModuleConfig(
+                module=ModuleName.Overdrive,
+                enabled=True,
+                effect_name="DEV_OD_1",
+                params={"gain": 5},
+                substitution=Substitution.exact,
+                reason="base",
+            )
+        ],
+        overall_tip="tip",
+    )
+    hits = [
+        RetrievalHit(id="1", text="overdrive crunch tip", source="knowledge"),
+        RetrievalHit(id="2", text="reverb mix room", source="song"),
+    ]
+    out = attach_evidence(result, hits)
+    assert out.modules[0].reason.startswith("[K1]")
+    # 사용자 tip에는 근거 덤프를 넣지 않음
+    assert "근거" not in (out.overall_tip or "")

@@ -72,18 +72,16 @@ def fx150_to_chunks(
     is_dev: bool,
     path: Optional[Path] = None,
 ) -> List[Chunk]:
-    """실데이터 프로파일만 청크화. dev·category_only는 제외."""
+    """실데이터·매뉴얼 이펙트명 프로파일 청크화. dev·category_only는 제외."""
     if is_dev or not profile_has_effects(profile):
         return []
     status = str(profile.get("_status", "")).upper()
     if "CATEGORY" in status:
         return []
-    if "DEV" in status or "TODO" in status:
-        # TODO 빈 템플릿·DEV는 색인하지 않음
-        if not profile_has_effects(profile):
-            return []
-        if "DEV" in status:
-            return []
+    if "DEV" in status:
+        return []
+    if status == "TODO" and not profile_has_effects(profile):
+        return []
 
     chunks: List[Chunk] = []
     src = path.name if path else "fx150.json"

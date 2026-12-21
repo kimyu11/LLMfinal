@@ -11,8 +11,10 @@ from core.demo_cache import (
     BADGE_DEV,
     BADGE_LLM_CACHE,
     BADGE_OFFLINE,
+    CACHE_SCHEMA_VERSION,
     build_cache_meta,
     cache_badge_messages,
+    find_cache_for_section,
     infer_generated_by,
     migrate_cache_file,
     save_cached,
@@ -142,6 +144,7 @@ def test_normalize_and_migrate(cache_dir, tmp_path):
     assert meta["profile_kind"] == "dev"
     assert meta["model"]
     assert meta["generated_at"]
+    assert meta["cache_schema"] == CACHE_SCHEMA_VERSION
 
     # 레거시 파일 마이그레이션
     legacy = cache_dir / "legacy.json"
@@ -158,6 +161,36 @@ def test_normalize_and_migrate(cache_dir, tmp_path):
     assert migrated["meta"]["generated_by"] == "offline_recipe"
     assert "offline_prewarm" not in migrated["meta"]
     assert migrated["meta"]["profile_kind"] == "dev"
+    assert migrated["meta"]["cache_schema"] == 1
+
+
+def test_cache_fallback_requires_all_request_conditions(cache_dir):
+    save_cached(
+        "exact",
+        payload={"result": {"tone_summary": "t"}},
+        meta=build_cache_meta(
+            song="S",
+            artist="A",
+            section="verse",
+            pickup="humbucker",
+            connection="direct",
+            profile_hash="hash",
+            model="model",
+            generated_by="offline_recipe",
+            profile_kind="names_only",
+        ),
+    )
+    base = dict(
+        song="S",
+        artist="A",
+        section="verse",
+        connection="direct",
+        profile_hash="hash",
+        profile_kind="names_only",
+        model="model",
+    )
+    assert find_cache_for_section(**base, pickup="humbucker") is not None
+    assert find_cache_for_section(**base, pickup="single_coil") is None
 
 
 def test_usage_counter(tmp_path, monkeypatch):

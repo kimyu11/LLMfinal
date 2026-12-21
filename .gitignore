@@ -16,3 +16,7 @@ eval/_phase3_sample_trace.json
 data/usage.json
 *.gguf
 models/
+data/manuals/
+data/_manual_effect_pages.txt
+data/my_tones/
+data/uploads/

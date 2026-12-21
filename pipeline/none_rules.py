@@ -93,19 +93,19 @@ def intent_from_keywords(
 
 
 def _default_params_for(module: str, effect_name: str, intent: ToneIntent) -> Dict[str, float]:
-    """프로파일 파라미터에 맞춰 0~10 기본값 채움."""
+    """프로파일 파라미터에 맞춰 1~100 기본값 채움."""
     profile = get_profile()
     effect_def = ((profile.get(module) or {}).get("effects") or {}).get(effect_name) or {}
     if not isinstance(effect_def, dict):
         return {}
 
     gain_v = {
-        GainLevel.clean: 2.0,
-        GainLevel.crunch: 5.0,
-        GainLevel.high_gain: 8.0,
+        GainLevel.clean: 20.0,
+        GainLevel.crunch: 50.0,
+        GainLevel.high_gain: 80.0,
     }[intent.gain_level]
-    amb_mix = {"dry": 1.0, "room": 2.5, "hall": 4.0}[intent.ambience.value]
-    amb_decay = {"dry": 2.0, "room": 3.0, "hall": 5.0}[intent.ambience.value]
+    amb_mix = {"dry": 10.0, "room": 25.0, "hall": 40.0}[intent.ambience.value]
+    amb_decay = {"dry": 20.0, "room": 30.0, "hall": 50.0}[intent.ambience.value]
 
     defaults: Dict[str, float] = {}
     for pname in effect_def.keys():
@@ -113,70 +113,74 @@ def _default_params_for(module: str, effect_name: str, intent: ToneIntent) -> Di
         if low in ("drive", "gain"):
             defaults[pname] = gain_v
         elif low in ("tone", "treble"):
-            defaults[pname] = 6.0 if intent.dynamics == Dynamics.tight else 5.0
+            defaults[pname] = 60.0 if intent.dynamics == Dynamics.tight else 50.0
         elif low in ("bass",):
-            defaults[pname] = 5.0
+            defaults[pname] = 50.0
         elif low in ("mid",):
-            defaults[pname] = 6.0
+            defaults[pname] = 60.0
         elif low in ("level", "master"):
-            defaults[pname] = 6.0
+            defaults[pname] = 60.0
         elif low in ("threshold",):
-            defaults[pname] = 5.0 if intent.gain_level == GainLevel.high_gain else 3.0
+            defaults[pname] = 50.0 if intent.gain_level == GainLevel.high_gain else 30.0
         elif low in ("decay",) and module == "NR":
-            defaults[pname] = 5.0
+            defaults[pname] = 50.0
         elif low in ("decay",):
             defaults[pname] = amb_decay
         elif low in ("mix",):
-            defaults[pname] = amb_mix if module in ("Delay", "Reverb", "Mod") else 3.0
+            defaults[pname] = amb_mix if module in ("Delay", "Reverb", "Mod") else 30.0
         elif low in ("time", "feedback"):
-            defaults[pname] = 3.0 if module == "Delay" else 2.0
+            defaults[pname] = 30.0 if module == "Delay" else 20.0
         elif low in ("rate", "depth"):
-            defaults[pname] = 3.0 if intent.modulation != Modulation.none else 2.0
+            defaults[pname] = 30.0 if intent.modulation != Modulation.none else 20.0
         elif low in ("presence",):
-            defaults[pname] = 5.0
+            defaults[pname] = 50.0
+        elif low.startswith("band "):
+            defaults[pname] = 50.0
+        elif low in ("frequency", "pitch", "sensitivity", "ratio", "attack"):
+            defaults[pname] = 50.0
         else:
-            defaults[pname] = 5.0
+            defaults[pname] = 50.0
     return defaults
 
 
 def ideal_chain_from_intent(intent: ToneIntent, section: Section) -> List[IdealChainStep]:
     steps: List[IdealChainStep] = []
     if intent.gain_level != GainLevel.clean:
-        steps.append(IdealChainStep(type="NR", params={"threshold": 5, "decay": 5}))
+        steps.append(IdealChainStep(type="NR", params={"threshold": 50, "decay": 50}))
     if intent.gain_level != GainLevel.clean:
-        g = 4.0 if intent.gain_level == GainLevel.crunch else 7.0
+        g = 40.0 if intent.gain_level == GainLevel.crunch else 70.0
         steps.append(
-            IdealChainStep(type="Overdrive", params={"gain": g, "tone": 5, "level": 6})
+            IdealChainStep(type="Overdrive", params={"gain": g, "tone": 50, "level": 60})
         )
-    amp_g = {"clean": 3.0, "crunch": 5.0, "high_gain": 8.0}[intent.gain_level.value]
+    amp_g = {"clean": 30.0, "crunch": 50.0, "high_gain": 80.0}[intent.gain_level.value]
     steps.append(
         IdealChainStep(
             type="Amp",
             params={
                 "gain": amp_g,
-                "bass": 5,
-                "mid": 6,
-                "treble": 6,
-                "master": 5,
+                "bass": 50,
+                "mid": 60,
+                "treble": 60,
+                "master": 50,
             },
         )
     )
-    steps.append(IdealChainStep(type="Cab", params={"level": 7}))
+    steps.append(IdealChainStep(type="Cab", params={"level": 70}))
     if intent.modulation != Modulation.none:
         steps.append(
-            IdealChainStep(type="Mod", params={"rate": 3, "depth": 3, "mix": 3})
+            IdealChainStep(type="Mod", params={"rate": 30, "depth": 30, "mix": 30})
         )
     if section == Section.solo or intent.ambience != Ambience.dry:
         if section == Section.solo or intent.ambience == Ambience.hall:
             steps.append(
-                IdealChainStep(type="Delay", params={"time": 4, "feedback": 3, "mix": 3})
+                IdealChainStep(type="Delay", params={"time": 40, "feedback": 30, "mix": 30})
             )
         steps.append(
             IdealChainStep(
                 type="Reverb",
                 params={
-                    "decay": 4 if intent.ambience == Ambience.hall else 3,
-                    "mix": 3 if intent.ambience != Ambience.dry else 1,
+                    "decay": 40 if intent.ambience == Ambience.hall else 30,
+                    "mix": 30 if intent.ambience != Ambience.dry else 10,
                 },
             )
         )
@@ -194,7 +198,8 @@ def map_from_keywords(
     from pipeline.db_map import modules_from_ideal_chain
 
     chain = ideal_chain_from_intent(intent, section)
-    modules = modules_from_ideal_chain(chain, connection=connection)
+    gain = intent.gain_level.value if intent.gain_level is not None else None
+    modules = modules_from_ideal_chain(chain, connection=connection, gain=gain)
 
     # 프로파일 파라미터명에 맞게 재보정
     for mod in modules:

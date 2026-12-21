@@ -8,9 +8,9 @@ from typing import List, Tuple
 
 from schemas import ModuleConfig, ModuleName, ToneResult
 
-_PARAM_DELTA = 1.0
-_PARAM_MIN = 0.0
-_PARAM_MAX = 10.0
+_PARAM_DELTA = 10.0
+_PARAM_MIN = 1.0
+_PARAM_MAX = 100.0
 
 
 @dataclass
@@ -134,7 +134,7 @@ def apply_followup(result: ToneResult, text: str) -> Tuple[ToneResult, List[Foll
         elif action.kind == "nr_on":
             for m in _find_modules(out, ModuleName.NR):
                 m.enabled = True
-                applied |= _bump_params(m, ("threshold",), 0.5) or True
+                applied |= _bump_params(m, ("threshold",), 5.0) or True
         elif action.kind == "bass_up":
             for m in _find_modules(out, ModuleName.EQ, ModuleName.Amp):
                 applied |= _bump_params(m, ("bass",), _PARAM_DELTA)

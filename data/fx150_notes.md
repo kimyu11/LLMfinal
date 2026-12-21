@@ -1,27 +1,188 @@
-# FX150 프로파일 메모 (수동 기입)
+# FX150 프로파일 메모 (매뉴얼 Effect List + 상대 파라미터 가이드)
 
-모듈별로 **확인한 내용만** 적으세요. 모르는 항목은 비워 두세요.
-`tools/profile_from_text.py`가 이 파일을 읽어 `data/fx150.draft.json`으로 변환합니다.
-메모에 없는 값은 null이며, 도구는 추측하지 않습니다.
-
-## Overdrive
-<!-- 예: Tube Drive — gain 0~100, tone 0~100, level 0~100 -->
-
-## Amp
-
-## Cab
-
-## EQ
-
-## Mod
-
-## Delay
-
-## Reverb
-
-## NR
+이펙트명: 매뉴얼 p.56–68에서 확인.
+파라미터명: Flamma 공개 표가 없어 ToneLens 1~100 상대 가이드.
+min/max 절대값: 매뉴얼에 없음. 실기 화면과 1:1이 아님.
 
 ## FX
-<!-- module_mapping 미확인 가능 -->
+- CS COMP — Threshold, Ratio, Level (1~100)
+- JR COMP — Threshold, Ratio, Level (1~100)
+- AUTO WAH — Frequency, Mix (1~100)
+- 95 CRY — Frequency, Mix (1~100)
+- 535 CRY — Frequency, Mix (1~100)
+- TALK AH — Sensitivity, Mix (1~100)
+- TALK OH — Sensitivity, Mix (1~100)
+- DYNAMIC WAH — Sensitivity, Mix (1~100)
+
+## Overdrive
+- SMOOTH BOOST — Gain, Tone, Level (1~100)
+- CLEAN BOOST — Gain, Tone, Level (1~100)
+- DARK RAT — Gain, Tone, Level (1~100)
+- GOLD BOX — Gain, Tone, Level (1~100)
+- RIOTER — Gain, Tone, Level (1~100)
+- SCREAMER 808 — Gain, Tone, Level (1~100)
+- TUBE OD — Gain, Tone, Level (1~100)
+- ML ZONE — Gain, Tone, Level (1~100)
+- ML MASTER — Gain, Tone, Level (1~100)
+- TIGHT GAIN — Gain, Tone, Level (1~100)
+- TIGHT METAL — Gain, Tone, Level (1~100)
+- VX SILVERY — Gain, Tone, Level (1~100)
+- DIRECT OD — Gain, Tone, Level (1~100)
+- OBSESSIVE OD — Gain, Tone, Level (1~100)
+- UK SHREDDER — Gain, Tone, Level (1~100)
+- FULL DS — Gain, Tone, Level (1~100)
+- RED 500 — Gain, Tone, Level (1~100)
+- JIMMY DRIVE — Gain, Tone, Level (1~100)
+- BEEBEE PREAMP — Gain, Tone, Level (1~100)
+- BEEBEE PLUS — Gain, Tone, Level (1~100)
+- ROUND FUZZ — Gain, Tone, Level (1~100)
+- SILVERY FUZZ — Gain, Tone, Level (1~100)
+
+## Amp
+- US 65 DR — Gain, Bass, Mid, Treble, Master (1~100)
+- US 65 TR — Gain, Bass, Mid, Treble, Master (1~100)
+- 59 BASSGUY — Gain, Bass, Mid, Treble, Master (1~100)
+- GALAXY 50 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- GALAXY 50 OD A — Gain, Bass, Mid, Treble, Master (1~100)
+- GALAXY 50 OD B — Gain, Bass, Mid, Treble, Master (1~100)
+- UK COMBO CL — Gain, Bass, Mid, Treble, Master (1~100)
+- UK COMBO OD — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT J45 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT J45 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT J800 — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT J900 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT J900 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT J410 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT J410 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT PLEXI — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT M9004 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT M9004 CR — Gain, Bass, Mid, Treble, Master (1~100)
+- BRIT M9004 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- FRYMAN 50 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- FRYMAN 50 CR — Gain, Bass, Mid, Treble, Master (1~100)
+- FRYMAN 50 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- FRYMAN 100 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- FRYMAN 100 OD — Gain, Bass, Mid, Treble, Master (1~100)
+- FRYMAN 100 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- ARCHEAN 100 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- ARCHEAN 100 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- CITRUS 100 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- CITRUS 100 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- CUSTOM 100 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- CUSTOM 100 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- US CLASSIC CL — Gain, Bass, Mid, Treble, Master (1~100)
+- US CLASSIC DS — Gain, Bass, Mid, Treble, Master (1~100)
+- 5153 GREEN — Gain, Bass, Mid, Treble, Master (1~100)
+- 5153 BLUE — Gain, Bass, Mid, Treble, Master (1~100)
+- 5153 RED — Gain, Bass, Mid, Treble, Master (1~100)
+- SOLO 100 DS A — Gain, Bass, Mid, Treble, Master (1~100)
+- SOLO 100 DS B — Gain, Bass, Mid, Treble, Master (1~100)
+- CALI TEXAS CL — Gain, Bass, Mid, Treble, Master (1~100)
+- CALI TEXAS OD — Gain, Bass, Mid, Treble, Master (1~100)
+- CALI REC CL — Gain, Bass, Mid, Treble, Master (1~100)
+- CALI REC DS — Gain, Bass, Mid, Treble, Master (1~100)
+- CALI V CR — Gain, Bass, Mid, Treble, Master (1~100)
+- CALI V DS — Gain, Bass, Mid, Treble, Master (1~100)
+- SHIVANI CL — Gain, Bass, Mid, Treble, Master (1~100)
+- SHIVANI OD — Gain, Bass, Mid, Treble, Master (1~100)
+- ECSTATIC GREEN — Gain, Bass, Mid, Treble, Master (1~100)
+- ECSTATIC BLUE — Gain, Bass, Mid, Treble, Master (1~100)
+- ECSTATIC RED — Gain, Bass, Mid, Treble, Master (1~100)
+- HERBART CH 2 — Gain, Bass, Mid, Treble, Master (1~100)
+- HERBART CH 3 — Gain, Bass, Mid, Treble, Master (1~100)
+- DIZZY V4 CL — Gain, Bass, Mid, Treble, Master (1~100)
+- DIZZY V4 CR — Gain, Bass, Mid, Treble, Master (1~100)
+- DIZZY V4 DS — Gain, Bass, Mid, Treble, Master (1~100)
+- SEVERE DS A — Gain, Bass, Mid, Treble, Master (1~100)
+- SEVERE DS B — Gain, Bass, Mid, Treble, Master (1~100)
+- POWER DS A — Gain, Bass, Mid, Treble, Master (1~100)
+- POWER DS B — Gain, Bass, Mid, Treble, Master (1~100)
+
+## Cab
+- 65 DR 112 — Level (1~100)
+- 65 TR 112 — Level (1~100)
+- BASSGUY 410 — Level (1~100)
+- GALAXY 112 — Level (1~100)
+- COMBO 212 — Level (1~100)
+- 1936 212 — Level (1~100)
+- 1960 412 A — Level (1~100)
+- 1960 412 B — Level (1~100)
+- FRYMAN 112 — Level (1~100)
+- FRYMAN 412 — Level (1~100)
+- ARCHEAN 212 — Level (1~100)
+- ARCHEAN 412 — Level (1~100)
+- CITRUS 112 — Level (1~100)
+- CITRUS 212 — Level (1~100)
+- CITRUS 412 — Level (1~100)
+- CUSTOM 412 — Level (1~100)
+- US CLASSIC 212 — Level (1~100)
+- 5153 412 A — Level (1~100)
+- 5153 412 B — Level (1~100)
+- SOLO 412 — Level (1~100)
+- CALI TEXAS 212 — Level (1~100)
+- CALI REC 412 A — Level (1~100)
+- CALI REC 412 B — Level (1~100)
+- CALI V 412 — Level (1~100)
+- BOGNAR 412 A — Level (1~100)
+- BOGNAR 412 B — Level (1~100)
+- DIZZY 412 A — Level (1~100)
+- DIZZY 412 B — Level (1~100)
+- SEVERE 412 — Level (1~100)
+- POWER 412 — Level (1~100)
 
 ## FX_Loop
+(이펙트 없음 / user-placed)
+
+## NR
+- SUPPRESSOR — Threshold, Decay (1~100)
+- REDUCER — Threshold, Decay (1~100)
+- GATE — Threshold, Decay (1~100)
+
+## EQ
+- 6 BAND EQ 1 — Band 1, Band 2, Band 3, Band 4, Band 5, Band 6 (1~100)
+- 6 BAND EQ 2 — Band 1, Band 2, Band 3, Band 4, Band 5, Band 6 (1~100)
+- 6 BAND EQ 3 — Band 1, Band 2, Band 3, Band 4, Band 5, Band 6 (1~100)
+- 4 BAND CUSTOM — Band 1, Band 2, Band 3, Band 4 (1~100)
+
+## Mod
+- 70S CHORUS — Rate, Depth, Mix (1~100)
+- TRI CHORUS — Rate, Depth, Mix (1~100)
+- ANA FLANGER — Rate, Depth, Mix (1~100)
+- JET FLANGER — Rate, Depth, Mix (1~100)
+- 70S PHASER — Rate, Depth, Mix (1~100)
+- STEP PHASER — Rate, Depth, Mix (1~100)
+- HI-CUT PHASER — Rate, Depth, Mix (1~100)
+- PITCH VIBRATO — Rate, Depth, Mix (1~100)
+- VIBE ROTARY — Rate, Depth, Mix (1~100)
+- TREMOLO — Rate, Depth, Mix (1~100)
+- STAMMER — Rate, Depth, Mix (1~100)
+- DETUNE — Pitch, Mix (1~100)
+- RING — Frequency, Mix (1~100)
+- LOFI — Rate, Mix (1~100)
+- SLOW GEAR — Attack, Level (1~100)
+- BAND-PASS — Frequency, Mix (1~100)
+- LOW-CUT — Frequency, Mix (1~100)
+- HI-CUT — Frequency, Mix (1~100)
+- PITCH MONO — Pitch, Mix (1~100)
+- PITCH POLY — Pitch, Mix (1~100)
+
+## Delay
+- ANALOG — Time, Feedback, Mix (1~100)
+- REAL — Time, Feedback, Mix (1~100)
+- TAPE — Time, Feedback, Mix (1~100)
+- DIGITAL — Time, Feedback, Mix (1~100)
+- PINGPONG — Time, Feedback, Mix (1~100)
+- MOD — Time, Feedback, Mix (1~100)
+- REVERSE — Time, Feedback, Mix (1~100)
+- DYNAMIC — Time, Feedback, Mix (1~100)
+- DUAL — Time, Feedback, Mix (1~100)
+
+## Reverb
+- SPRING — Decay, Mix (1~100)
+- ROOM — Decay, Mix (1~100)
+- HALL — Decay, Mix (1~100)
+- CHURCH — Decay, Mix (1~100)
+- PLATE — Decay, Mix (1~100)
+- CAVE — Decay, Mix (1~100)
+- MOD — Decay, Mix (1~100)
+

@@ -6,6 +6,8 @@ from typing import Dict, List, Optional, Tuple
 
 from core.fx150 import UnknownEffectError, get_profile, get_profile_kind, validate_effect
 from schemas import (
+    PARAM_MAX,
+    PARAM_MIN,
     Connection,
     ModuleConfig,
     ModuleName,
@@ -37,6 +39,17 @@ _PARAM_ALIASES: Dict[str, List[str]] = {
     "rate": ["Rate", "rate"],
     "depth": ["Depth", "depth"],
     "predelay": ["Predelay", "predelay", "PreDelay"],
+    "frequency": ["Frequency", "frequency"],
+    "ratio": ["Ratio", "ratio"],
+    "sensitivity": ["Sensitivity", "sensitivity"],
+    "pitch": ["Pitch", "pitch"],
+    "attack": ["Attack", "attack"],
+    "band 1": ["Band 1", "band 1", "band1"],
+    "band 2": ["Band 2", "band 2", "band2"],
+    "band 3": ["Band 3", "band 3", "band3"],
+    "band 4": ["Band 4", "band 4", "band4"],
+    "band 5": ["Band 5", "band 5", "band5"],
+    "band 6": ["Band 6", "band 6", "band6"],
 }
 
 
@@ -47,7 +60,42 @@ def _module_enum(type_name: str) -> Optional[ModuleName]:
         return None
 
 
-def _pick_effect_name(module: str, preferred: Optional[str] = None) -> Optional[str]:
+# gain_level → 매뉴얼 이펙트명에 포함된 키워드(프로파일에 있는 이름만 선택)
+_GAIN_NAME_HINTS: Dict[str, Dict[str, List[str]]] = {
+    "Overdrive": {
+        "clean": ["CLEAN BOOST", "SMOOTH BOOST", "DIRECT OD"],
+        "crunch": ["SCREAMER 808", "TUBE OD", "GOLD BOX", "OBSESSIVE OD"],
+        "high_gain": ["DARK RAT", "FULL DS", "TIGHT METAL", "TIGHT GAIN", "RED 500", "ML ZONE"],
+    },
+    "Amp": {
+        "clean": ["US 65 DR", "UK COMBO CL", "BRIT J45 CL", "GALAXY 50 CL"],
+        "crunch": ["UK COMBO OD", "BRIT PLEXI", "US CLASSIC CL", "FRYMAN 50 CR"],
+        "high_gain": ["5153 RED", "5153 GREEN", "CALI REC DS", "SOLO 100 DS A", "DIZZY V4 DS"],
+    },
+    "Cab": {
+        "clean": ["65 DR 112", "COMBO 212", "GALAXY 112"],
+        "crunch": ["1960 412 A", "FRYMAN 412", "US CLASSIC 212"],
+        "high_gain": ["5153 412 A", "CALI REC 412 A", "SOLO 412", "SEVERE 412"],
+    },
+    "Delay": {
+        "clean": ["ANALOG", "TAPE"],
+        "crunch": ["ANALOG", "DIGITAL"],
+        "high_gain": ["DIGITAL", "PINGPONG", "DUAL"],
+    },
+    "Reverb": {
+        "clean": ["SPRING", "ROOM"],
+        "crunch": ["ROOM", "PLATE"],
+        "high_gain": ["HALL", "PLATE", "ROOM"],
+    },
+}
+
+
+def _pick_effect_name(
+    module: str,
+    preferred: Optional[str] = None,
+    *,
+    gain: Optional[str] = None,
+) -> Optional[str]:
     profile = get_profile()
     mod = profile.get(module) or {}
     effects = mod.get("effects") or {}
@@ -58,6 +106,11 @@ def _pick_effect_name(module: str, preferred: Optional[str] = None) -> Optional[
     # 타입명과 같은 카테고리 우선 (Overdrive/Overdrive, Delay/Delay)
     if module in effects:
         return module
+    # names_only: gain 힌트로 매뉴얼에 실제 존재하는 이름만 고름
+    if gain:
+        for cand in _GAIN_NAME_HINTS.get(module, {}).get(gain, []):
+            if cand in effects:
+                return cand
     return next(iter(effects.keys()))
 
 
@@ -69,25 +122,25 @@ def _remap_params(
     profile = get_profile()
     effect_def = ((profile.get(module) or {}).get("effects") or {}).get(effect_name) or {}
     if not isinstance(effect_def, dict):
-        return {k: float(v) for k, v in raw_params.items()}
+        return {}
 
     allowed = set(effect_def.keys())
+    # 파라미터 스키마가 비면 이름을 추측하지 않는다.
+    if not allowed:
+        return {}
+
     out: Dict[str, float] = {}
-    used_raw: set[str] = set()
 
     for raw_name, raw_val in raw_params.items():
         key = raw_name.strip()
         candidates = _PARAM_ALIASES.get(key.lower(), [key])
         for cand in candidates:
             if cand in allowed and cand not in out:
-                out[cand] = float(raw_val)
-                used_raw.add(raw_name)
+                out[cand] = min(PARAM_MAX, max(PARAM_MIN, float(raw_val)))
                 break
         else:
-            # 프로파일에 동일 키가 있으면 그대로
             if key in allowed and key not in out:
-                out[key] = float(raw_val)
-                used_raw.add(raw_name)
+                out[key] = min(PARAM_MAX, max(PARAM_MIN, float(raw_val)))
 
     return out
 
@@ -96,6 +149,7 @@ def modules_from_ideal_chain(
     ideal_chain: list,
     *,
     connection: Connection,
+    gain: Optional[str] = None,
 ) -> List[ModuleConfig]:
     modules: List[ModuleConfig] = []
     seen: set[ModuleName] = set()
@@ -106,7 +160,7 @@ def modules_from_ideal_chain(
         mname = _module_enum(str(type_name))
         if mname is None or mname == ModuleName.FX_Loop:
             continue
-        effect_name = _pick_effect_name(mname.value)
+        effect_name = _pick_effect_name(mname.value, gain=gain)
         if effect_name is None:
             modules.append(
                 ModuleConfig(
@@ -143,7 +197,7 @@ def modules_from_ideal_chain(
     if connection == Connection.amp_input:
         for need in (ModuleName.Amp, ModuleName.Cab):
             if need not in seen:
-                ename = _pick_effect_name(need.value)
+                ename = _pick_effect_name(need.value, gain=gain)
                 modules.append(
                     ModuleConfig(
                         module=need,
@@ -182,21 +236,21 @@ def map_from_db_recipe(
         raise ValueError(f"곡 DB에 {recipe.song}/{key} 레시피 없음")
 
     intent = sec.tone_intent
-    modules = modules_from_ideal_chain(sec.ideal_chain, connection=connection)
+    gain = intent.gain_level.value if intent.gain_level is not None else None
+    modules = modules_from_ideal_chain(
+        sec.ideal_chain, connection=connection, gain=gain
+    )
     result = ToneResult(
         song=song,
         section=section,
         pickup=pickup,
         connection=connection,
-        tone_summary=(
-            f"{song} {section.value}: 곡 DB 레시피 기반 톤 가이드 "
-            f"(genre={intent.genre}, gain={intent.gain_level.value})"
-        ),
+        tone_summary="",  # explain_tone이 채움
         source=Source.db,
         confidence=0.85,
         modules=modules,
         warnings=[],
-        overall_tip="곡 DB ideal_chain을 프로파일에 맞춰 변환했습니다 (LLM 미사용).",
+        overall_tip="",  # explain_tone이 채움
         profile_kind=get_profile_kind(),
     )
     return intent, result

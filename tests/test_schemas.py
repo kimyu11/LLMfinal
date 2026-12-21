@@ -45,3 +45,25 @@ def test_module_enum_and_optional_effect():
         reason="user-placed",
     )
     assert m.effect_name is None
+
+
+@pytest.mark.parametrize("value", [0.99, 100.01, float("inf"), float("nan")])
+def test_module_param_relative_value_bounds(value):
+    with pytest.raises(ValidationError):
+        ModuleConfig(
+            module=ModuleName.Overdrive,
+            enabled=True,
+            effect_name="x",
+            params={"gain": value},
+        )
+
+
+def test_module_param_relative_value_accepts_scale_ends():
+    m = ModuleConfig(
+        module=ModuleName.Overdrive,
+        enabled=True,
+        effect_name="x",
+        params={"gain": 1, "tone": 100},
+    )
+    assert m.params["gain"] == 1
+    assert m.params["tone"] == 100

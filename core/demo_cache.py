@@ -12,18 +12,21 @@ from typing import Any, Dict, List, Literal, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / "data" / "demo_cache"
+CACHE_SCHEMA_VERSION = 2
 
 GeneratedBy = Literal["llm", "offline_recipe"]
-ProfileKind = Literal["verified", "category_only", "dev"]
+ProfileKind = Literal["verified", "category_only", "names_only", "guide_params", "dev"]
 
 BADGE_LLM_CACHE = "캐시된 결과 (LLM 생성)"
 BADGE_OFFLINE = "⚠️ 오프라인 변환 결과 (LLM 미사용)"
 BADGE_DEV = "⚠️ 더미 프로파일"
 BADGE_CATEGORY = "카테고리 수준 가이드"
+BADGE_NAMES_ONLY = "매뉴얼 이펙트명 · 절대값 미확인"
+BADGE_GUIDE_PARAMS = "1~100 상대 가이드 · 기기 절대값 미확인"
 QUOTA_USER_MSG = "API 한도 초과 - 캐시된 곡을 선택하세요"
 QUOTA_OFFLINE_BANNER = "한도 초과로 오프라인 결과를 표시 중"
 CATEGORY_UI_BANNER = (
-    "카테고리 수준 가이드입니다. 값은 0~10 상대값이며, FX150에서 해당 모듈의 "
+    "카테고리 수준 가이드입니다. 값은 1~100 상대값이며, FX150에서 해당 모듈의 "
     "비슷한 이펙트를 선택하고 화면의 값 범위에 맞춰 환산하세요."
 )
 
@@ -65,7 +68,7 @@ def make_cache_key(
     model: Optional[str] = None,
     profile_kind: Optional[str] = None,
 ) -> str:
-    """곡/아티스트/구간/픽업/연결 + 프로파일 해시 + 모델명 + profile_kind → SHA-256."""
+    """요청 조건·프로파일·모델·캐시 스키마 → SHA-256."""
     model_name = model or gemini_model_name()
     kind = (profile_kind or "dev").strip()
     raw = "|".join(
@@ -78,6 +81,7 @@ def make_cache_key(
             profile_hash.strip(),
             model_name,
             kind,
+            f"schema:{CACHE_SCHEMA_VERSION}",
         ]
     )
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -129,6 +133,7 @@ def build_cache_meta(
         "generated_at": generated_at or _utc_now_iso(),
         "profile_kind": profile_kind,
         "retrieval_mode": retrieval_mode,
+        "cache_schema": CACHE_SCHEMA_VERSION,
     }
     if extra:
         meta.update(extra)
@@ -163,7 +168,15 @@ def normalize_meta(
         out["generated_at"] = out.get("saved_at") or _utc_now_iso()
     if not out.get("model"):
         out["model"] = gemini_model_name()
-    if out.get("profile_kind") not in ("dev", "verified", "category_only"):
+    if not isinstance(out.get("cache_schema"), int):
+        out["cache_schema"] = 1
+    if out.get("profile_kind") not in (
+        "dev",
+        "verified",
+        "category_only",
+        "names_only",
+        "guide_params",
+    ):
         out["profile_kind"] = default_profile_kind
     return out
 
@@ -287,8 +300,13 @@ def find_cache_for_section(
     song: str,
     artist: str,
     section: str,
+    pickup: Optional[str] = None,
+    connection: Optional[str] = None,
+    profile_hash: Optional[str] = None,
+    profile_kind: Optional[str] = None,
+    model: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
-    """동일 곡·아티스트·구간 캐시를 찾아 반환 (키 해시 불일치 시 폴백용)."""
+    """동일 요청 조건의 현재 스키마 캐시를 찾아 반환."""
     song_k = song.strip().lower()
     artist_k = artist.strip().lower()
     section_k = str(section).strip().lower()
@@ -299,9 +317,33 @@ def find_cache_for_section(
             continue
         meta = data.get("meta") or {}
         if (
-            str(meta.get("song", "")).strip().lower() == song_k
+            meta.get("cache_schema") == CACHE_SCHEMA_VERSION
+            and str(meta.get("song", "")).strip().lower() == song_k
             and str(meta.get("artist", "")).strip().lower() == artist_k
             and str(meta.get("section", "")).strip().lower() == section_k
+            and (
+                pickup is None
+                or str(meta.get("pickup", "")).strip() == str(pickup).strip()
+            )
+            and (
+                connection is None
+                or str(meta.get("connection", "")).strip()
+                == str(connection).strip()
+            )
+            and (
+                profile_hash is None
+                or str(meta.get("profile_hash", "")).strip()
+                == str(profile_hash).strip()
+            )
+            and (
+                profile_kind is None
+                or str(meta.get("profile_kind", "")).strip()
+                == str(profile_kind).strip()
+            )
+            and (
+                model is None
+                or str(meta.get("model", "")).strip() == str(model).strip()
+            )
             and data.get("result") is not None
         ):
             return data
@@ -325,4 +367,8 @@ def cache_badge_messages(
         badges.append(BADGE_DEV)
     if profile_kind == "category_only":
         badges.append(BADGE_CATEGORY)
+    if profile_kind == "names_only":
+        badges.append(BADGE_NAMES_ONLY)
+    if profile_kind == "guide_params":
+        badges.append(BADGE_GUIDE_PARAMS)
     return badges

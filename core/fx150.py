@@ -1,8 +1,9 @@
-"""FX150 프로파일 로드·이펙트 검증·0~10 → 실값 변환."""
+"""FX150 프로파일 로드·이펙트 검증·1~100 → 실값 변환."""
 
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple, Union
@@ -16,7 +17,17 @@ DEFAULT_PROFILE = ROOT / "data" / "fx150.json"
 CATEGORY_PROFILE = ROOT / "data" / "fx150.category.json"
 DEV_PROFILE = ROOT / "data" / "fx150.dev.json"
 
-ProfileKind = Literal["verified", "category_only", "dev"]
+ProfileKind = Literal["verified", "category_only", "names_only", "guide_params", "dev"]
+
+NAMES_ONLY_WARNING = (
+    "names_only 프로파일: 매뉴얼에서 확인한 이펙트명만 사용. "
+    "파라미터명·min/max는 미확인이라 값을 추측하지 않고 효과명과 ON/OFF만 표시합니다."
+)
+
+GUIDE_PARAMS_WARNING = (
+    "guide_params 프로파일: 매뉴얼 이펙트명 + ToneLens 1~100 상대 가이드. "
+    "파라미터명은 기기 화면 표기가 아니며, min/max 절대 범위는 변환하지 않습니다."
+)
 
 MODULE_KEYS = [
     "FX",
@@ -32,13 +43,21 @@ MODULE_KEYS = [
 ]
 
 CATEGORY_ONLY_WARNING = (
-    "category_only 프로파일: params는 0~10 상대값이며 params_real 변환을 수행하지 않습니다. "
+    "category_only 프로파일: params는 1~100 상대값이며 params_real 변환을 수행하지 않습니다. "
     "FX150에서 비슷한 이펙트를 고른 뒤 기기 화면 범위에 맞춰 환산하세요."
 )
 
 
 class UnknownEffectError(ValueError):
     """프로파일에 없는 모듈·이펙트명."""
+
+
+class UnknownParameterError(ValueError):
+    """프로파일에 없는 파라미터명."""
+
+
+class ParameterRangeError(ValueError):
+    """1~100 상대값 범위를 벗어난 파라미터."""
 
 
 class ProfileNotLoadedError(RuntimeError):
@@ -68,6 +87,10 @@ def detect_profile_kind(
     status = str(profile.get("_status", "")).strip().lower()
     if status == "verified":
         return "verified"
+    if status in ("guide_params", "relative_guide"):
+        return "guide_params"
+    if status in ("names_only", "manual_names", "unverified"):
+        return "names_only"
     if status == "category_only":
         return "category_only"
     if path is not None and Path(path).resolve() == CATEGORY_PROFILE.resolve():
@@ -79,6 +102,20 @@ def detect_profile_kind(
             return "dev"
         if "dev" in status:
             return "dev"
+    # 이펙트명 + 파라미터 스키마가 있으면 상대 가이드
+    if profile_has_effects(profile):
+        has_params = False
+        for key in MODULE_KEYS:
+            mod = profile.get(key)
+            if not isinstance(mod, dict):
+                continue
+            effects = mod.get("effects") or {}
+            if isinstance(effects, dict) and any(
+                isinstance(v, dict) and v for v in effects.values()
+            ):
+                has_params = True
+                break
+        return "guide_params" if has_params else "names_only"
     return "dev"
 
 
@@ -87,8 +124,7 @@ def resolve_profile_path(
 ) -> Tuple[Path, ProfileKind]:
     """프로파일 경로와 kind를 반환한다.
 
-    우선순위: verified(fx150.json _status=verified) > category_only(fx150.category.json)
-    > dev(fx150.dev.json).
+    우선순위: verified > guide_params/names_only(fx150.json) > category_only > dev.
     preferred/FX150_PROFILE가 명시되면 해당 파일을 우선 로드한 뒤 kind를 판별한다.
     """
     if preferred is not None:
@@ -120,12 +156,15 @@ def resolve_profile_path(
             if path.resolve() == CATEGORY_PROFILE.resolve():
                 return path, "category_only"
 
-    # 자동: verified > category_only > dev
+    # 자동: verified > guide_params/names_only(fx150.json) > category_only > dev
     if DEFAULT_PROFILE.exists():
         with open(DEFAULT_PROFILE, encoding="utf-8") as f:
             data = json.load(f)
-        if str(data.get("_status", "")).strip().lower() == "verified":
+        st = str(data.get("_status", "")).strip().lower()
+        if st == "verified":
             return DEFAULT_PROFILE, "verified"
+        if profile_has_effects(data):
+            return DEFAULT_PROFILE, detect_profile_kind(data, DEFAULT_PROFILE)
 
     if CATEGORY_PROFILE.exists():
         return CATEGORY_PROFILE, "category_only"
@@ -229,20 +268,47 @@ def validate_effect(module: str, effect_name: str) -> None:
         )
 
 
+def validate_params(
+    module: str,
+    effect_name: str,
+    params: Dict[str, float],
+) -> None:
+    """프로파일 파라미터 화이트리스트와 1~100 상대값 범위를 검증한다."""
+    validate_effect(module, effect_name)
+    if not params:
+        return
+
+    profile = get_profile()
+    effect_def = profile[module]["effects"][effect_name]
+    allowed = set(effect_def.keys()) if isinstance(effect_def, dict) else set()
+
+    for name, raw_value in params.items():
+        if name not in allowed:
+            raise UnknownParameterError(
+                f"파라미터 '{name}'이(가) {module}/{effect_name} 프로파일에 없습니다."
+            )
+        value = float(raw_value)
+        if not math.isfinite(value) or not 1.0 <= value <= 100.0:
+            raise ParameterRangeError(
+                f"{module}/{effect_name}.{name} 값 {raw_value!r}은 "
+                "1~100 상대값 범위를 벗어났습니다."
+            )
+
+
 def normalize_to_real(
     module: str,
     effect_name: str,
     param: str,
-    value_0_10: float,
+    value_1_100: float,
 ) -> float:
-    """0~10 값을 프로파일 min/max로 선형 변환한다.
+    """1~100 값을 프로파일 min/max로 선형 변환한다.
 
     min/max가 null이거나 없으면 ProfileMissingError.
     category_only 프로파일에서는 호출하지 말 것.
     """
-    if get_profile_kind() == "category_only":
+    if get_profile_kind() in ("category_only", "names_only", "guide_params"):
         raise ProfileMissingError(
-            "category_only 프로파일에서는 normalize_to_real을 사용하지 않습니다."
+            f"{get_profile_kind()} 프로파일에서는 normalize_to_real을 사용하지 않습니다."
         )
 
     validate_effect(module, effect_name)
@@ -267,6 +333,6 @@ def normalize_to_real(
             f"프로파일 미입력: {module}/{effect_name}.{param} 의 min/max가 null입니다."
         )
 
-    # 경계: 0 → min, 10 → max
-    t = float(value_0_10) / 10.0
+    # 경계: 1 → min, 100 → max
+    t = (float(value_1_100) - 1.0) / 99.0
     return float(min_v) + t * (float(max_v) - float(min_v))

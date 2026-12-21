@@ -191,7 +191,9 @@ def test_pipeline_happy_path(dev_profile):
     od = next(m for m in result.modules if m.module == ModuleName.Overdrive)
     assert od.effect_name == "DEV_OD_1"
     assert od.params_real is not None
-    assert od.params_real["gain"] == 50.0  # 5/10 * 100
+    gain = float(od.params.get("gain") or od.params.get("Gain"))
+    assert 1.0 <= gain <= 100.0
+    assert od.params_real["gain"] == pytest.approx((gain - 1.0) / 99.0 * 100.0)
     assert caller.calls == []  # DB 경로: intent·map 모두 LLM 0회
     assert out["trace"].llm_calls == 0
     assert out["trace"].timings is not None
@@ -237,6 +239,43 @@ def test_pipeline_unknown_effect_retry_then_success(dev_profile):
     od = next(m for m in result.modules if m.module == ModuleName.Overdrive)
     assert od.effect_name == "DEV_OD_1"
     assert caller.calls.count(LLMToneResult) == 2
+
+
+def test_pipeline_unknown_parameter_retry_then_success(dev_profile):
+    bad = _result(
+        modules=[
+            _mod(
+                ModuleName.Overdrive,
+                effect_name="DEV_OD_1",
+                params={"invented": 5},
+            ),
+        ]
+    )
+    good = _result(
+        modules=[
+            _mod(
+                ModuleName.Overdrive,
+                effect_name="DEV_OD_1",
+                params={"gain": 5, "tone": 5, "level": 6},
+            ),
+        ]
+    )
+    caller = ScriptedCaller(_intent(), [bad, good])
+    out = run_pipeline(
+        song="Unknown Song",
+        artist="Nobody",
+        section=Section.verse,
+        pickup=Pickup.single_coil,
+        connection=Connection.direct,
+        recipe=None,
+        caller=caller,
+    )
+    od = next(
+        m for m in out["result"].modules if m.module == ModuleName.Overdrive
+    )
+    assert od.params == {"gain": 5.0, "tone": 5.0, "level": 6.0}
+    assert caller.calls.count(LLMToneResult) == 2
+    assert any("invented" in e for e in out["trace"].validation_errors)
 
 
 def test_pipeline_retry_exhausted_fallback(dev_profile):
@@ -294,14 +333,20 @@ def test_pipeline_amp_input_forces_amp_cab_off(dev_profile):
     assert out["trace"].llm_calls == 0
 
 
-def test_songs_db_loads_three_unverified():
+def test_songs_db_loads_sixty_verified():
     note, songs = load_songs()
-    assert "임시 예시" in note or "verified=false" in note.lower() or "검수" in note
-    assert len(songs) == 3
-    assert all(s.verified is False for s in songs)
+    assert "60곡" in note
+    assert "verified=true" in note
+    assert len(songs) == 60
+    assert all(s.verified is True for s in songs)
+    assert all(set(s.sections) >= {"intro", "verse", "chorus", "solo"} for s in songs)
     hit = find_recipe(songs, "Sultans of Swing", "Dire Straits")
     assert hit is not None
     assert "solo" in hit.sections
+    verse = hit.sections["verse"]
+    values = [v for step in verse.ideal_chain for v in step.params.values()]
+    assert values
+    assert all(1.0 <= float(v) <= 100.0 for v in values)
 
 
 def test_artist_mismatch_adds_warning(dev_profile):

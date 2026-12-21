@@ -18,7 +18,7 @@
 - [x] Phase 1 보완 (ProfileMissingError, finalize, cache_resource)
 - [x] data/fx150.dev.json + FX150_PROFILE 폴백
 - [x] ToneIntent / params_real / SongRecipe 스키마
-- [x] songs.json 예시 3곡 (verified=false)
+- [x] songs.json 60곡 (사용자 요청으로 임의 생성, verified=true)
 - [x] core/llm.py 구조화 출력 + 의존성 주입
 - [x] intent → map → 검증 파이프라인 (LCEL, 최대 2회 재시도)
 - [x] Streamlit 결과 카드 (app.py) + st.cache_data

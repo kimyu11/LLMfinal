@@ -12,7 +12,8 @@
     "saved_at": "2026-11-28T16:55:49.972787+00:00",
     "generated_by": "llm",
     "generated_at": "2026-11-28T16:55:49.972787+00:00",
-    "profile_kind": "dev"
+    "profile_kind": "dev",
+    "cache_schema": 1
   },
   "result": {
     "song": "Smells Like Teen Spirit",

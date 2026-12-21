@@ -1,0 +1,147 @@
+{
+  "cache_key": "a1f7bd1c05a0f31d94e1f5a30c68a5a5958c5a9044b1c7f7cc178e1359d2af04",
+  "meta": {
+    "song": "영원은 그렇듯",
+    "artist": "리도어",
+    "section": "verse",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "profile_hash": "f6d278337e7fd862",
+    "model": "gemini-2.5-flash",
+    "generated_by": "offline_recipe",
+    "generated_at": "2026-12-12T06:08:25.603123+00:00",
+    "profile_kind": "names_only",
+    "retrieval_mode": "hybrid",
+    "cache_schema": 2,
+    "saved_at": "2026-12-12T06:08:25.604587+00:00"
+  },
+  "result": {
+    "song": "영원은 그렇듯",
+    "section": "verse",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "tone_summary": "영원은 그렇듯 · 버스\ngeneral 느낌의 클린 톤, 드라이.",
+    "source": "rag",
+    "confidence": 0.8,
+    "modules": [
+      {
+        "module": "Amp",
+        "enabled": false,
+        "effect_name": "US 65 DR",
+        "params": {},
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "앰프 ON · US 65 DR"
+      },
+      {
+        "module": "Cab",
+        "enabled": false,
+        "effect_name": "65 DR 112",
+        "params": {},
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "캐비넷 ON · 65 DR 112"
+      },
+      {
+        "module": "FX_Loop",
+        "enabled": false,
+        "effect_name": null,
+        "params": {},
+        "params_real": null,
+        "substitution": "none",
+        "reason": "장비에서 직접 배치"
+      }
+    ],
+    "warnings": [
+      "LLM_BACKEND=none: 키워드 규칙으로 생성했습니다.",
+      "names_only 프로파일: 매뉴얼에서 확인한 이펙트명만 사용. 파라미터명·min/max는 미확인이라 값을 추측하지 않고 효과명과 ON/OFF만 표시합니다.",
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요.",
+      "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독",
+      "밀집 검색 불가 — BM25로 폴백합니다."
+    ],
+    "overall_tip": "켜는 순서: 앰프 → 캐비넷 · 픽업 험버커 · 앰프 입력 · 드라이하게 가려면 딜레이·리버브는 약하게. · 앰프에 꽂는 연결이면 앰프·캐비넷 모듈은 꺼 두세요.",
+    "profile_kind": "names_only"
+  },
+  "intent": {
+    "genre": "general",
+    "gain_level": "clean",
+    "ambience": "dry",
+    "modulation": "none",
+    "dynamics": "tight",
+    "reasoning": "none-backend 키워드 규칙: song/artist/section 텍스트 기반 (pickup=humbucker, connection=amp_input)"
+  },
+  "trace": {
+    "intent": {
+      "genre": "general",
+      "gain_level": "clean",
+      "ambience": "dry",
+      "modulation": "none",
+      "dynamics": "tight",
+      "reasoning": "none-backend 키워드 규칙: song/artist/section 텍스트 기반 (pickup=humbucker, connection=amp_input)"
+    },
+    "query": "영원은 그렇듯 verse humbucker general clean dry none tight none-backend 키워드 규칙: song/artist/section 텍스트 기반 (pickup=humbucker, connection=amp_input)",
+    "retrieval_mode": "hybrid",
+    "hits": [
+      {
+        "id": "S3_solo",
+        "text": "Sultans of Swing / Dire Straits / solo\ngenre=blues_rock, gain=crunch, ambience=room, modulation=none, dynamics=tight\nreasoning: 솔로는 살짝 크런치, 딜레이로 노트 분리감.\nideal_chain: Overdrive({'gain': 4.0, 'tone': 6.0, 'level': 6.0}), Amp({'gain': 4.0, 'bass': 4.0, 'mid': 6.0, 'treble': 7.0, 'master': 5.0}), Delay({'time': 3.0, 'feedback': 2.0, 'mix': 3.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 47.823211758949185,
+        "dense_score": null,
+        "rrf_score": 47.823211758949185,
+        "rerank_score": null
+      },
+      {
+        "id": "S1_solo",
+        "text": "Smells Like Teen Spirit / Nirvana / solo\ngenre=grunge, gain=high_gain, ambience=hall, modulation=none, dynamics=loose\nreasoning: 솔로는 서스테인 있는 하이게인 + 짧은 딜레이/리버브.\nideal_chain: Overdrive({'gain': 7.0, 'tone': 6.0, 'level': 7.0}), Amp({'gain': 8.0, 'bass': 4.0, 'mid': 7.0, 'treble': 6.0, 'master': 6.0}), Delay({'time': 4.0, 'feedback': 3.0, 'mix': 3.0}), Reverb({'decay': 4.0, 'mix': 3.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 47.67968437156222,
+        "dense_score": null,
+        "rrf_score": 47.67968437156222,
+        "rerank_score": null
+      },
+      {
+        "id": "S3_verse",
+        "text": "Sultans of Swing / Dire Straits / verse\ngenre=blues_rock, gain=clean, ambience=room, modulation=none, dynamics=tight\nreasoning: 핑거피킹 클린 톤, 타이트한 다이나믹과 약간의 룸.\nideal_chain: Amp({'gain': 3.0, 'bass': 4.0, 'mid': 6.0, 'treble': 7.0, 'presence': 5.0, 'master': 5.0}), Cab({'level': 6.0}), EQ({'bass': 4.0, 'mid': 6.0, 'treble': 7.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 46.97277913294239,
+        "dense_score": null,
+        "rrf_score": 46.97277913294239,
+        "rerank_score": null
+      },
+      {
+        "id": "S2_solo",
+        "text": "Nothing Else Matters / Metallica / solo\ngenre=metal_ballad, gain=high_gain, ambience=hall, modulation=none, dynamics=tight\nreasoning: 솔로는 하이게인 + 딜레이로 멜로디 서스테인.\nideal_chain: Overdrive({'gain': 6.0, 'tone': 6.0, 'level': 7.0}), Amp({'gain': 7.0, 'bass': 4.0, 'mid': 7.0, 'treble': 6.0, 'master': 6.0}), Delay({'time': 5.0, 'feedback': 4.0, 'mix': 4.0}), Reverb({'decay': 5.0, 'mix': 3.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 46.65996677247831,
+        "dense_score": null,
+        "rrf_score": 46.65996677247831,
+        "rerank_score": null
+      }
+    ],
+    "attempts": 0,
+    "llm_calls": 0,
+    "validation_errors": [],
+    "fallback_modules": [],
+    "warnings": [
+      "LLM_BACKEND=none: 키워드 규칙으로 생성했습니다.",
+      "names_only 프로파일: 매뉴얼에서 확인한 이펙트명만 사용. 파라미터명·min/max는 미확인이라 값을 추측하지 않고 효과명과 ON/OFF만 표시합니다.",
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요.",
+      "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독",
+      "밀집 검색 불가 — BM25로 폴백합니다."
+    ],
+    "timings": {
+      "intent_seconds": 7.850000019971048e-05,
+      "retrieve_seconds": 0.002728899999965506,
+      "map_seconds": 0.0004208999998809304,
+      "total_seconds": 0.09843240000009246
+    }
+  },
+  "match_kind": "none",
+  "recipe_hit": false,
+  "index_warnings": [
+    "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독"
+  ],
+  "embed_load_seconds": 0.0,
+  "dense_ok": false
+}

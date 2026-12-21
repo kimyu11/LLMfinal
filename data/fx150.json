@@ -1,33 +1,1939 @@
 {
-  "_status": "TODO",
+  "_status": "guide_params",
+  "_note": "이펙트명은 FX150_Manual_EN_V01_2023.06.21.pdf Effect List(p.56-68)에서 확인. 파라미터명은 Flamma 공개 자료에 없어 ToneLens 1~100 상대 가이드로 작성. min/max 절대값은 비움. CAB EMPTY(31-80) IR 슬롯은 제외.",
+  "_source": "FX150_Manual_EN_V01_2023.06.21.pdf",
+  "_param_note": "1=약, 100=강. 기기 화면 이름·범위와 1:1이 아니며 귀로 맞춘다.",
   "FX": {
-    "effects": {}
+    "effects": {
+      "CS COMP": {
+        "Threshold": {
+          "scale": "1-100 relative"
+        },
+        "Ratio": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "JR COMP": {
+        "Threshold": {
+          "scale": "1-100 relative"
+        },
+        "Ratio": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "AUTO WAH": {
+        "Frequency": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "95 CRY": {
+        "Frequency": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "535 CRY": {
+        "Frequency": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "TALK AH": {
+        "Sensitivity": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "TALK OH": {
+        "Sensitivity": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DYNAMIC WAH": {
+        "Sensitivity": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   },
   "Overdrive": {
-    "effects": {}
+    "effects": {
+      "SMOOTH BOOST": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CLEAN BOOST": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DARK RAT": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "GOLD BOX": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "RIOTER": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SCREAMER 808": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "TUBE OD": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ML ZONE": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ML MASTER": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "TIGHT GAIN": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "TIGHT METAL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "VX SILVERY": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DIRECT OD": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "OBSESSIVE OD": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "UK SHREDDER": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FULL DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "RED 500": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "JIMMY DRIVE": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BEEBEE PREAMP": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BEEBEE PLUS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ROUND FUZZ": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SILVERY FUZZ": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Tone": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   },
   "Amp": {
-    "effects": {}
+    "effects": {
+      "US 65 DR": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "US 65 TR": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "59 BASSGUY": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "GALAXY 50 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "GALAXY 50 OD A": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "GALAXY 50 OD B": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "UK COMBO CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "UK COMBO OD": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT J45 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT J45 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT J800": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT J900 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT J900 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT J410 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT J410 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT PLEXI": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT M9004 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT M9004 CR": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BRIT M9004 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FRYMAN 50 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FRYMAN 50 CR": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FRYMAN 50 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FRYMAN 100 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FRYMAN 100 OD": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FRYMAN 100 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ARCHEAN 100 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ARCHEAN 100 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CITRUS 100 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CITRUS 100 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CUSTOM 100 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CUSTOM 100 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "US CLASSIC CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "US CLASSIC DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "5153 GREEN": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "5153 BLUE": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "5153 RED": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SOLO 100 DS A": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SOLO 100 DS B": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI TEXAS CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI TEXAS OD": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI REC CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI REC DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI V CR": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI V DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SHIVANI CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SHIVANI OD": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ECSTATIC GREEN": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ECSTATIC BLUE": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ECSTATIC RED": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "HERBART CH 2": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "HERBART CH 3": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DIZZY V4 CL": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DIZZY V4 CR": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DIZZY V4 DS": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SEVERE DS A": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SEVERE DS B": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "POWER DS A": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      },
+      "POWER DS B": {
+        "Gain": {
+          "scale": "1-100 relative"
+        },
+        "Bass": {
+          "scale": "1-100 relative"
+        },
+        "Mid": {
+          "scale": "1-100 relative"
+        },
+        "Treble": {
+          "scale": "1-100 relative"
+        },
+        "Master": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   },
   "Cab": {
-    "effects": {}
+    "effects": {
+      "65 DR 112": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "65 TR 112": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BASSGUY 410": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "GALAXY 112": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "COMBO 212": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "1936 212": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "1960 412 A": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "1960 412 B": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FRYMAN 112": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "FRYMAN 412": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ARCHEAN 212": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ARCHEAN 412": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CITRUS 112": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CITRUS 212": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CITRUS 412": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CUSTOM 412": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "US CLASSIC 212": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "5153 412 A": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "5153 412 B": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SOLO 412": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI TEXAS 212": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI REC 412 A": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI REC 412 B": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CALI V 412": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BOGNAR 412 A": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BOGNAR 412 B": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DIZZY 412 A": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DIZZY 412 B": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SEVERE 412": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "POWER 412": {
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   },
   "FX_Loop": {
     "effects": {}
   },
   "NR": {
-    "effects": {}
+    "effects": {
+      "SUPPRESSOR": {
+        "Threshold": {
+          "scale": "1-100 relative"
+        },
+        "Decay": {
+          "scale": "1-100 relative"
+        }
+      },
+      "REDUCER": {
+        "Threshold": {
+          "scale": "1-100 relative"
+        },
+        "Decay": {
+          "scale": "1-100 relative"
+        }
+      },
+      "GATE": {
+        "Threshold": {
+          "scale": "1-100 relative"
+        },
+        "Decay": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   },
   "EQ": {
-    "effects": {}
+    "effects": {
+      "6 BAND EQ 1": {
+        "Band 1": {
+          "scale": "1-100 relative"
+        },
+        "Band 2": {
+          "scale": "1-100 relative"
+        },
+        "Band 3": {
+          "scale": "1-100 relative"
+        },
+        "Band 4": {
+          "scale": "1-100 relative"
+        },
+        "Band 5": {
+          "scale": "1-100 relative"
+        },
+        "Band 6": {
+          "scale": "1-100 relative"
+        }
+      },
+      "6 BAND EQ 2": {
+        "Band 1": {
+          "scale": "1-100 relative"
+        },
+        "Band 2": {
+          "scale": "1-100 relative"
+        },
+        "Band 3": {
+          "scale": "1-100 relative"
+        },
+        "Band 4": {
+          "scale": "1-100 relative"
+        },
+        "Band 5": {
+          "scale": "1-100 relative"
+        },
+        "Band 6": {
+          "scale": "1-100 relative"
+        }
+      },
+      "6 BAND EQ 3": {
+        "Band 1": {
+          "scale": "1-100 relative"
+        },
+        "Band 2": {
+          "scale": "1-100 relative"
+        },
+        "Band 3": {
+          "scale": "1-100 relative"
+        },
+        "Band 4": {
+          "scale": "1-100 relative"
+        },
+        "Band 5": {
+          "scale": "1-100 relative"
+        },
+        "Band 6": {
+          "scale": "1-100 relative"
+        }
+      },
+      "4 BAND CUSTOM": {
+        "Band 1": {
+          "scale": "1-100 relative"
+        },
+        "Band 2": {
+          "scale": "1-100 relative"
+        },
+        "Band 3": {
+          "scale": "1-100 relative"
+        },
+        "Band 4": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   },
   "Mod": {
-    "effects": {}
+    "effects": {
+      "70S CHORUS": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "TRI CHORUS": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ANA FLANGER": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "JET FLANGER": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "70S PHASER": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "STEP PHASER": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "HI-CUT PHASER": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "PITCH VIBRATO": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "VIBE ROTARY": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "TREMOLO": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "STAMMER": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Depth": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DETUNE": {
+        "Pitch": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "RING": {
+        "Frequency": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "LOFI": {
+        "Rate": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "SLOW GEAR": {
+        "Attack": {
+          "scale": "1-100 relative"
+        },
+        "Level": {
+          "scale": "1-100 relative"
+        }
+      },
+      "BAND-PASS": {
+        "Frequency": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "LOW-CUT": {
+        "Frequency": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "HI-CUT": {
+        "Frequency": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "PITCH MONO": {
+        "Pitch": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "PITCH POLY": {
+        "Pitch": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   },
   "Delay": {
-    "effects": {}
+    "effects": {
+      "ANALOG": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "REAL": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "TAPE": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DIGITAL": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "PINGPONG": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "MOD": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "REVERSE": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DYNAMIC": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "DUAL": {
+        "Time": {
+          "scale": "1-100 relative"
+        },
+        "Feedback": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   },
   "Reverb": {
-    "effects": {}
+    "effects": {
+      "SPRING": {
+        "Decay": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "ROOM": {
+        "Decay": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "HALL": {
+        "Decay": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CHURCH": {
+        "Decay": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "PLATE": {
+        "Decay": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "CAVE": {
+        "Decay": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      },
+      "MOD": {
+        "Decay": {
+          "scale": "1-100 relative"
+        },
+        "Mix": {
+          "scale": "1-100 relative"
+        }
+      }
+    }
   }
 }

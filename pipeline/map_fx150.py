@@ -11,18 +11,24 @@ from pydantic import ValidationError
 
 from core.fx150 import (
     CATEGORY_ONLY_WARNING,
+    GUIDE_PARAMS_WARNING,
+    NAMES_ONLY_WARNING,
+    ParameterRangeError,
     ProfileMissingError,
     UnknownEffectError,
+    UnknownParameterError,
     get_profile,
     get_profile_kind,
     list_effects_for_prompt,
     normalize_to_real,
     validate_effect,
+    validate_params,
 )
 from core.llm import GenerateFn, QuotaExceededError, generate_structured, get_llm_backend
 from core.rules import finalize
 from core.songs import RecipeMatch, find_recipe_match, section_recipe_text
 from pipeline.db_map import map_from_db_recipe
+from pipeline.evidence import attach_evidence
 from pipeline.explain import explain_tone
 from pipeline.intent import infer_intent, intent_from_recipe
 from pipeline.retrieve import (
@@ -108,10 +114,29 @@ def build_map_prompt(
         mode_rules = (
             "## category_only 모드 추가 규칙\n"
             "- 프로파일에 없는 카테고리(effect_name)는 사용 금지.\n"
-            "- 값은 0~10 상대값만 사용. params_real은 출력하지 마라.\n"
+            "- params에는 해당 이펙트에 등록된 파라미터명만 사용한다.\n"
+            "- 값은 1~100 상대값만 사용. params_real은 출력하지 마라.\n"
             "- 실제 제품 모델명·이펙트 고유명·구체 수치(ms, Hz, dB 등)를 "
             "tone_summary/reason에 지어내지 마라.\n"
             "- 이것은 기기에 바로 넣는 프리셋이 아니라 **톤 가이드**다.\n"
+            "- amp_input이면 Amp·Cab을 목록에 넣고 enabled=false.\n"
+        )
+    elif kind == "names_only":
+        mode_rules = (
+            "## names_only 모드 추가 규칙\n"
+            "- effect_name은 프로파일에 있는 매뉴얼 이펙트명만 사용.\n"
+            "- 파라미터 스키마가 비어 있으므로 params는 빈 리스트로 출력한다.\n"
+            "- params_real·파라미터명·절대 단위를 지어내지 마라.\n"
+            "- amp_input이면 Amp·Cab을 목록에 넣고 enabled=false.\n"
+        )
+    elif kind == "guide_params":
+        mode_rules = (
+            "## guide_params 모드 추가 규칙\n"
+            "- effect_name은 프로파일에 있는 매뉴얼 이펙트명만 사용.\n"
+            "- params에는 해당 이펙트에 등록된 파라미터명만 사용한다.\n"
+            "- 값은 1~100 상대값만 사용. params_real은 출력하지 마라.\n"
+            "- 파라미터명은 ToneLens 상대 가이드이며 기기 화면 표기·절대 단위를 "
+            "tone_summary/reason에 지어내지 마라.\n"
             "- amp_input이면 Amp·Cab을 목록에 넣고 enabled=false.\n"
         )
     else:
@@ -141,7 +166,8 @@ def _validate_modules(modules: List[ModuleConfig]) -> List[str]:
             continue
         try:
             validate_effect(mod.module.value, mod.effect_name)
-        except UnknownEffectError as e:
+            validate_params(mod.module.value, mod.effect_name, mod.params)
+        except (UnknownEffectError, UnknownParameterError, ParameterRangeError) as e:
             errors.append(str(e))
     return errors
 
@@ -170,6 +196,21 @@ def _fallback_invalid_modules(
             mod.reason = "프로파일에 없는 이펙트로 폴백 처리됨"
             if msg not in result.warnings:
                 result.warnings.append(msg)
+            continue
+        try:
+            validate_params(mod.module.value, mod.effect_name, mod.params)
+        except (UnknownParameterError, ParameterRangeError) as e:
+            msg = (
+                f"{mod.module.value}/{mod.effect_name}: 파라미터 검증 실패 → "
+                "params 비움"
+            )
+            fallen.append(mod.module.value)
+            mod.params = {}
+            mod.params_real = None
+            mod.reason = "프로파일에 없는 파라미터를 제거함"
+            detail = f"{msg} ({e})"
+            if detail not in result.warnings:
+                result.warnings.append(detail)
     for err in errors:
         note = f"검증 실패(재시도 소진): {err}"
         if note not in result.warnings:
@@ -185,6 +226,18 @@ def apply_params_real(result: ToneResult) -> ToneResult:
             mod.params_real = None
         if CATEGORY_ONLY_WARNING not in result.warnings:
             result.warnings.append(CATEGORY_ONLY_WARNING)
+        return result
+    if kind == "names_only":
+        for mod in result.modules:
+            mod.params_real = None
+        if NAMES_ONLY_WARNING not in result.warnings:
+            result.warnings.append(NAMES_ONLY_WARNING)
+        return result
+    if kind == "guide_params":
+        for mod in result.modules:
+            mod.params_real = None
+        if GUIDE_PARAMS_WARNING not in result.warnings:
+            result.warnings.append(GUIDE_PARAMS_WARNING)
         return result
 
     for mod in result.modules:
@@ -244,6 +297,7 @@ def map_with_validation(
             recipe=recipe,
         )
         result = explain_tone(intent, result)
+        result = attach_evidence(result, hits)
         result = apply_params_real(result)
         result = finalize(result)
         return result, 0, [], [], 0
@@ -268,6 +322,7 @@ def map_with_validation(
             if w not in result.warnings:
                 result.warnings.append(w)
         result = explain_tone(intent, result)
+        result = attach_evidence(result, hits)
         result = apply_params_real(result)
         result = finalize(result)
         return result, 0, [], [], 0
@@ -340,6 +395,7 @@ def map_with_validation(
         )
 
     last_result = explain_tone(intent, last_result)
+    last_result = attach_evidence(last_result, hits)
     last_result = apply_params_real(last_result)
     last_result = finalize(last_result)
     return last_result, attempts, all_errors, fallback_modules, llm_calls

@@ -1,0 +1,188 @@
+{
+  "cache_key": "9ed6dc59be89494afa6f25a6698ee30d545cc3ffd99b248a0d059f0710cfa672",
+  "meta": {
+    "song": "Enter Sandman",
+    "artist": "Metallica",
+    "section": "verse",
+    "pickup": "humbucker",
+    "connection": "direct",
+    "profile_hash": "91ace296573328a9",
+    "model": "gemini-2.5-flash",
+    "generated_by": "offline_recipe",
+    "generated_at": "2026-12-12T08:10:49.205570+00:00",
+    "profile_kind": "guide_params",
+    "retrieval_mode": "hybrid",
+    "cache_schema": 2,
+    "saved_at": "2026-12-12T08:10:49.206190+00:00"
+  },
+  "result": {
+    "song": "Enter Sandman",
+    "section": "verse",
+    "pickup": "humbucker",
+    "connection": "direct",
+    "tone_summary": "Enter Sandman · 버스\nheavy metal 느낌의 크런치 톤, 룸 공간감.",
+    "source": "db",
+    "confidence": 0.85,
+    "modules": [
+      {
+        "module": "NR",
+        "enabled": true,
+        "effect_name": "SUPPRESSOR",
+        "params": {
+          "Threshold": 43.0,
+          "Decay": 50.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "노이즈 게이트 ON · SUPPRESSOR"
+      },
+      {
+        "module": "Overdrive",
+        "enabled": true,
+        "effect_name": "SCREAMER 808",
+        "params": {
+          "Gain": 49.0,
+          "Tone": 53.0,
+          "Level": 60.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "오버드라이브 ON · SCREAMER 808"
+      },
+      {
+        "module": "Amp",
+        "enabled": true,
+        "effect_name": "UK COMBO OD",
+        "params": {
+          "Gain": 53.0,
+          "Bass": 48.0,
+          "Mid": 58.0,
+          "Treble": 56.0,
+          "Master": 52.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "앰프 ON · UK COMBO OD"
+      },
+      {
+        "module": "Cab",
+        "enabled": true,
+        "effect_name": "1960 412 A",
+        "params": {
+          "Level": 68.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "캐비넷 ON · 1960 412 A"
+      },
+      {
+        "module": "Reverb",
+        "enabled": true,
+        "effect_name": "ROOM",
+        "params": {
+          "Decay": 30.0,
+          "Mix": 24.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "리버브 ON · ROOM"
+      },
+      {
+        "module": "FX_Loop",
+        "enabled": false,
+        "effect_name": null,
+        "params": {},
+        "params_real": null,
+        "substitution": "none",
+        "reason": "장비에서 직접 배치"
+      }
+    ],
+    "warnings": [
+      "guide_params 프로파일: 매뉴얼 이펙트명 + ToneLens 1~100 상대 가이드. 파라미터명은 기기 화면 표기가 아니며, min/max 절대 범위는 변환하지 않습니다.",
+      "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독",
+      "밀집 검색 불가 — BM25로 폴백합니다."
+    ],
+    "overall_tip": "켜는 순서: 노이즈 게이트 → 오버드라이브 → 앰프 → 캐비넷 → 리버브 · 픽업 험버커 · 다이렉트",
+    "profile_kind": "guide_params"
+  },
+  "intent": {
+    "genre": "heavy_metal",
+    "gain_level": "crunch",
+    "ambience": "room",
+    "modulation": "none",
+    "dynamics": "loose",
+    "reasoning": "Enter Sandman 버스는 crunch 톤으로 리듬을 받친다."
+  },
+  "trace": {
+    "intent": {
+      "genre": "heavy_metal",
+      "gain_level": "crunch",
+      "ambience": "room",
+      "modulation": "none",
+      "dynamics": "loose",
+      "reasoning": "Enter Sandman 버스는 crunch 톤으로 리듬을 받친다."
+    },
+    "query": "Enter Sandman verse humbucker heavy_metal crunch room none loose Enter Sandman 버스는 crunch 톤으로 리듬을 받친다.",
+    "retrieval_mode": "hybrid",
+    "hits": [
+      {
+        "id": "S4_verse",
+        "text": "Enter Sandman / Metallica / verse\ngenre=heavy_metal, gain=crunch, ambience=room, modulation=none, dynamics=loose\nreasoning: Enter Sandman 버스는 crunch 톤으로 리듬을 받친다.\nideal_chain: NR({'threshold': 43.0, 'decay': 50.0}), Overdrive({'gain': 49.0, 'tone': 53.0, 'level': 60.0}), Amp({'gain': 53.0, 'bass': 48.0, 'mid': 58.0, 'treble': 56.0, 'master': 52.0}), Cab({'level': 68.0}), Reverb({'decay': 30.0, 'mix': 24.0})\nverified=True",
+        "source": "songs.json",
+        "bm25_score": 131.86926684863852,
+        "dense_score": null,
+        "rrf_score": 131.86926684863852,
+        "rerank_score": null
+      },
+      {
+        "id": "S4_intro",
+        "text": "Enter Sandman / Metallica / intro\ngenre=heavy_metal, gain=crunch, ambience=room, modulation=none, dynamics=loose\nreasoning: Enter Sandman 인트로는 crunch 쪽으로 시작하고 공간감을 조금 둔다.\nideal_chain: NR({'threshold': 43.0, 'decay': 50.0}), Overdrive({'gain': 49.0, 'tone': 53.0, 'level': 60.0}), Amp({'gain': 53.0, 'bass': 48.0, 'mid': 58.0, 'treble': 56.0, 'master': 52.0}), Cab({'level': 68.0}), Reverb({'decay': 30.0, 'mix': 24.0})\nverified=True",
+        "source": "songs.json",
+        "bm25_score": 117.21781003367116,
+        "dense_score": null,
+        "rrf_score": 117.21781003367116,
+        "rerank_score": null
+      },
+      {
+        "id": "S4_chorus",
+        "text": "Enter Sandman / Metallica / chorus\ngenre=heavy_metal, gain=high_gain, ambience=room, modulation=none, dynamics=loose\nreasoning: Enter Sandman 코러스는 버스보다 드라이브를 올려 두께를 만든다.\nideal_chain: NR({'threshold': 43.0, 'decay': 50.0}), Overdrive({'gain': 73.0, 'tone': 53.0, 'level': 60.0}), Amp({'gain': 81.0, 'bass': 48.0, 'mid': 58.0, 'treble': 56.0, 'master': 52.0}), Cab({'level': 68.0}), Reverb({'decay': 30.0, 'mix': 24.0})\nverified=True",
+        "source": "songs.json",
+        "bm25_score": 109.61184751794126,
+        "dense_score": null,
+        "rrf_score": 109.61184751794126,
+        "rerank_score": null
+      },
+      {
+        "id": "S4_solo",
+        "text": "Enter Sandman / Metallica / solo\ngenre=heavy_metal, gain=high_gain, ambience=room, modulation=none, dynamics=loose\nreasoning: Enter Sandman 솔로는 서스테인과 약간의 딜레이로 멜로디를 앞으로 뺀다.\nideal_chain: NR({'threshold': 43.0, 'decay': 50.0}), Overdrive({'gain': 73.0, 'tone': 53.0, 'level': 60.0}), Amp({'gain': 81.0, 'bass': 48.0, 'mid': 62.0, 'treble': 56.0, 'master': 52.0}), Cab({'level': 68.0}), Delay({'time': 42.0, 'feedback': 34.0, 'mix': 32.0}), Reverb({'decay': 30.0, 'mix': 24.0})\nverified=True",
+        "source": "songs.json",
+        "bm25_score": 106.25040600772226,
+        "dense_score": null,
+        "rrf_score": 106.25040600772226,
+        "rerank_score": null
+      }
+    ],
+    "attempts": 0,
+    "llm_calls": 0,
+    "validation_errors": [],
+    "fallback_modules": [],
+    "warnings": [
+      "guide_params 프로파일: 매뉴얼 이펙트명 + ToneLens 1~100 상대 가이드. 파라미터명은 기기 화면 표기가 아니며, min/max 절대 범위는 변환하지 않습니다.",
+      "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독",
+      "밀집 검색 불가 — BM25로 폴백합니다."
+    ],
+    "timings": {
+      "intent_seconds": 2.4400000256719068e-05,
+      "retrieve_seconds": 0.00947230000019772,
+      "map_seconds": 0.0004484000000957167,
+      "total_seconds": 0.18457300000045507
+    }
+  },
+  "match_kind": "exact",
+  "recipe_hit": true,
+  "index_warnings": [
+    "DISABLE_DENSE=1: 밀집 인덱스 생략 → BM25 단독"
+  ],
+  "embed_load_seconds": 0.0,
+  "dense_ok": false
+}

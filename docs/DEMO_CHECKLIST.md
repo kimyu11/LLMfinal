@@ -1,24 +1,22 @@
-# 로컬 시연 체크리스트 (녹화 예비본)
+# 시연 체크리스트 (현재 UI)
 
-전제: `LLM_BACKEND=none`, 가능하면 `DISABLE_DENSE=1` (느린 PC·배포 대비).
+http://localhost:8501
 
-```bash
-copy .env.example .env   # 키 없어도 none이면 DB/규칙 경로 동작
-# .env: LLM_BACKEND=none, DISABLE_DENSE=1
-streamlit run app.py
-```
+사전 설정: `.env`에 `LLM_BACKEND=none`, `DISABLE_DENSE=1`.
 
-## 녹화 플로우 (3~5분)
+1. 홈에서 **톤메이킹 시작** 클릭
+2. **제목·가수**에서 `Smells Like Teen Spirit` / `Nirvana` 입력
+3. **픽업·연결·구간**에서 `험버커 / 다이렉트 / 버스` 확인
+4. **가이드 만들기** 클릭
+5. 신호 체인, 매뉴얼 이펙트명, 1~100 상대 파라미터 확인
+6. **자세히 · 기술 정보**에서 `source=title`, `llm_calls=0`, `profile=guide_params` 확인
+7. **마이페이지에 저장** → 마이페이지에서 재열람
+8. 같은 곡·구간을 다시 저장해 덮어쓰기 확인
 
-1. 사이드바에 `LLM_BACKEND=none`, usage 카운터 표시 확인.
-2. 시연 곡 예: `Smells Like Teen Spirit` / Nirvana → **톤 가이드 생성**.
-3. 결과 탭: source=`db`, **llm_calls=0**, category/offline 배지·톤 가이드 문구.
-4. **전체 구간 생성** → intro/verse/chorus/solo 탭.
-5. **후속 수정** 탭에 `더 밝게` 입력 → 파라미터 변화 확인 (규칙 파서, LLM 아님).
-6. 기술 트레이스: intent / retrieve / map 타이밍, `llm_calls=0`.
-7. (선택) 캐시된 곡으로 한도 폴백 UI 문구만 설명 — 실 Gemini 호출은 하지 않음.
+음원 분석 시연은 Gemini 키와 15MB 이하 샘플 음원이 준비된 경우에만 진행한다.
 
-## Cloud 배포 (녹화 후 여유 시)
-
-- `DISABLE_DENSE=1`, `LLM_BACKEND=none`, secrets에 키를 넣지 않아도 데모 가능.
-- 임베딩 다운로드·한도 리스크가 있어 **로컬 녹화를 1순위로 확보**한다.
+말할 것:
+- 프리셋 파일이 아니라 FX150 톤 가이드
+- 제목·가수가 곡 DB와 일치하면 LLM 호출 0회
+- 이펙트명·연결 규칙·파라미터 범위는 코드가 검증
+- 파라미터 숫자는 1~100 상대 가이드이며, 기기 화면 절대값과 1:1이 아님

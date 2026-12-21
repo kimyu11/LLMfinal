@@ -1,0 +1,149 @@
+{
+  "cache_key": "dec99bad572ec041df9c19c948549f53d3e8a4f91027288e1a4f294a667287e2",
+  "meta": {
+    "song": "영원은 그렇듯",
+    "artist": "리도어",
+    "section": "verse",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "profile_hash": "1b03ab2a9708de0f",
+    "model": "gemini-2.5-flash",
+    "generated_by": "offline_recipe",
+    "generated_at": "2026-11-28T17:39:55.718257+00:00",
+    "profile_kind": "category_only",
+    "retrieval_mode": "hybrid",
+    "saved_at": "2026-11-28T17:39:55.718711+00:00",
+    "cache_schema": 1
+  },
+  "result": {
+    "song": "영원은 그렇듯",
+    "section": "verse",
+    "pickup": "humbucker",
+    "connection": "amp_input",
+    "tone_summary": "영원은 그렇듯 verse: general / 클린 / 드라이(공간감 최소) / 모듈레이션 없음 / 타이트한 다이나믹",
+    "source": "rag",
+    "confidence": 0.8,
+    "modules": [
+      {
+        "module": "Amp",
+        "enabled": false,
+        "effect_name": "Amp Simulation",
+        "params": {
+          "Gain": 3.0,
+          "Bass": 5.0,
+          "Mid": 6.0,
+          "Treble": 6.0,
+          "Master": 5.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "none-backend 키워드 규칙 (LLM 미사용)"
+      },
+      {
+        "module": "Cab",
+        "enabled": false,
+        "effect_name": "Cabinet Simulation",
+        "params": {
+          "Level": 7.0
+        },
+        "params_real": null,
+        "substitution": "exact",
+        "reason": "none-backend 키워드 규칙 (LLM 미사용)"
+      },
+      {
+        "module": "FX_Loop",
+        "enabled": false,
+        "effect_name": null,
+        "params": {},
+        "params_real": null,
+        "substitution": "none",
+        "reason": "user-placed"
+      }
+    ],
+    "warnings": [
+      "LLM_BACKEND=none: 키워드 규칙으로 생성했습니다.",
+      "category_only 프로파일: params는 0~10 상대값이며 params_real 변환을 수행하지 않습니다. FX150에서 비슷한 이펙트를 고른 뒤 기기 화면 범위에 맞춰 환산하세요.",
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+    ],
+    "overall_tip": "권장 체인: Amp → Cab. 픽업=humbucker, 연결=amp_input. 드라이 톤이면 Delay/Reverb Mix를 낮게 유지하세요. 앰프 입력이면 Amp/Cab은 OFF입니다.",
+    "profile_kind": "category_only"
+  },
+  "intent": {
+    "genre": "general",
+    "gain_level": "clean",
+    "ambience": "dry",
+    "modulation": "none",
+    "dynamics": "tight",
+    "reasoning": "none-backend 키워드 규칙: song/artist/section 텍스트 기반 (pickup=humbucker, connection=amp_input)"
+  },
+  "trace": {
+    "intent": {
+      "genre": "general",
+      "gain_level": "clean",
+      "ambience": "dry",
+      "modulation": "none",
+      "dynamics": "tight",
+      "reasoning": "none-backend 키워드 규칙: song/artist/section 텍스트 기반 (pickup=humbucker, connection=amp_input)"
+    },
+    "query": "영원은 그렇듯 verse humbucker general clean dry none tight none-backend 키워드 규칙: song/artist/section 텍스트 기반 (pickup=humbucker, connection=amp_input)",
+    "retrieval_mode": "hybrid",
+    "hits": [
+      {
+        "id": "S3_verse",
+        "text": "Sultans of Swing / Dire Straits / verse\ngenre=blues_rock, gain=clean, ambience=room, modulation=none, dynamics=tight\nreasoning: 핑거피킹 클린 톤, 타이트한 다이나믹과 약간의 룸.\nideal_chain: Amp({'gain': 3.0, 'bass': 4.0, 'mid': 6.0, 'treble': 7.0, 'presence': 5.0, 'master': 5.0}), Cab({'level': 6.0}), EQ({'bass': 4.0, 'mid': 6.0, 'treble': 7.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 44.97971178115797,
+        "dense_score": -0.8306323289871216,
+        "rrf_score": 0.03278688524590164,
+        "rerank_score": null
+      },
+      {
+        "id": "S1_solo",
+        "text": "Smells Like Teen Spirit / Nirvana / solo\ngenre=grunge, gain=high_gain, ambience=hall, modulation=none, dynamics=loose\nreasoning: 솔로는 서스테인 있는 하이게인 + 짧은 딜레이/리버브.\nideal_chain: Overdrive({'gain': 7.0, 'tone': 6.0, 'level': 7.0}), Amp({'gain': 8.0, 'bass': 4.0, 'mid': 7.0, 'treble': 6.0, 'master': 6.0}), Delay({'time': 4.0, 'feedback': 3.0, 'mix': 3.0}), Reverb({'decay': 4.0, 'mix': 3.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 44.88128914600095,
+        "dense_score": -1.0002686977386475,
+        "rrf_score": 0.03128054740957967,
+        "rerank_score": null
+      },
+      {
+        "id": "S1_verse",
+        "text": "Smells Like Teen Spirit / Nirvana / verse\ngenre=grunge, gain=crunch, ambience=room, modulation=none, dynamics=loose\nreasoning: 버스 구간은 중간 게인 크런치, 약간의 룸 공간감으로 느슨한 다이나믹.\nideal_chain: NR({'threshold': 4.0, 'decay': 5.0}), Overdrive({'gain': 5.0, 'tone': 5.0, 'level': 6.0}), Amp({'gain': 6.0, 'bass': 5.0, 'mid': 6.0, 'treble': 5.0, 'master': 5.0}), Cab({'level': 7.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 39.94468543741593,
+        "dense_score": -0.9305044412612915,
+        "rrf_score": 0.031024531024531024,
+        "rerank_score": null
+      },
+      {
+        "id": "S3_chorus",
+        "text": "Sultans of Swing / Dire Straits / chorus\ngenre=blues_rock, gain=crunch, ambience=room, modulation=none, dynamics=tight\nreasoning: 코러스 리프는 버스보다 약간 더 드라이브.\nideal_chain: Overdrive({'gain': 4.0, 'tone': 5.0, 'level': 6.0}), Amp({'gain': 4.0, 'bass': 5.0, 'mid': 6.0, 'treble': 6.0, 'master': 5.0}), Reverb({'decay': 3.0, 'mix': 2.0})\nverified=False",
+        "source": "songs.json",
+        "bm25_score": 42.39457001599233,
+        "dense_score": -0.9339548349380493,
+        "rrf_score": 0.031009615384615385,
+        "rerank_score": null
+      }
+    ],
+    "attempts": 0,
+    "llm_calls": 0,
+    "validation_errors": [],
+    "fallback_modules": [],
+    "warnings": [
+      "LLM_BACKEND=none: 키워드 규칙으로 생성했습니다.",
+      "category_only 프로파일: params는 0~10 상대값이며 params_real 변환을 수행하지 않습니다. FX150에서 비슷한 이펙트를 고른 뒤 기기 화면 범위에 맞춰 환산하세요.",
+      "connection=amp_input: Amp/Cab 모듈을 OFF로 강제했습니다. 앰프 입력에 연결할 때는 Amp·Cab을 사용하지 마세요."
+    ],
+    "timings": {
+      "intent_seconds": 0.0025786999613046646,
+      "retrieve_seconds": 0.05713710002601147,
+      "map_seconds": 0.0004097999772056937,
+      "total_seconds": 0.12023509992286563
+    }
+  },
+  "match_kind": "none",
+  "recipe_hit": false,
+  "index_warnings": [],
+  "embed_load_seconds": 43.77843690000009,
+  "dense_ok": true
+}
